@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
@@ -36,7 +37,7 @@ DEFAULT_MODELS: dict[str, str] = {
     "mock": "mock-offline-v1",
     "openai": "gpt-4o-mini",
     "anthropic": "claude-3-5-sonnet-latest",
-    "gemini": "gemini-2.5-flash",
+    "gemini": "gemini-3.5-flash-lite",
 }
 
 API_KEY_ENV_VARS: dict[str, str] = {
@@ -816,21 +817,35 @@ def _run_mock_agent(
     )
 
 
+_TRANSIENT_HTTP_STATUS = frozenset({429, 500, 502, 503, 504})
+
+
 def _http_post_json(
     url: str,
     headers: dict[str, str],
     payload: dict[str, Any],
     timeout: int = 90,
+    max_retries: int = 3,
 ) -> dict[str, Any]:
-    """Perform an HTTPS JSON POST using Python stdlib urllib."""
+    """Perform an HTTPS JSON POST using Python stdlib urllib with bounded transient retries."""
     body = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(url, data=body, headers=headers, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:400]
-        raise RuntimeError(f"HTTP {exc.code} from {url}: {detail}") from exc
+    for attempt in range(max_retries + 1):
+        req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:400]
+            if exc.code in _TRANSIENT_HTTP_STATUS and attempt < max_retries:
+                time.sleep(min(2.0 * (2**attempt), 15.0))
+                continue
+            raise RuntimeError(f"HTTP {exc.code} from {url}: {detail}") from exc
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if attempt < max_retries:
+                time.sleep(min(2.0 * (2**attempt), 15.0))
+                continue
+            raise RuntimeError(f"Network error calling {url}: {exc}") from exc
+    raise RuntimeError(f"Exhausted retries calling {url}")
 
 
 def _schema_to_openai_tools(schema_tools: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -1012,7 +1027,7 @@ def _run_openai_agent(
     tool_calls: list[ToolInvocation] = []
     tools_payload = _schema_to_openai_tools(schema_tools) if mode == "tools" else None
 
-    for _ in range(6):
+    for _ in range(10):
         payload: dict[str, Any] = {
             "model": model,
             "temperature": temperature,
@@ -1073,7 +1088,7 @@ def _run_anthropic_agent(
     tool_calls: list[ToolInvocation] = []
     tools_payload = _schema_to_anthropic_tools(schema_tools) if mode == "tools" else None
 
-    for _ in range(6):
+    for _ in range(10):
         payload: dict[str, Any] = {
             "model": model,
             "max_tokens": 1200,
@@ -1122,15 +1137,15 @@ def _run_gemini_agent(
     if not api_key:
         raise RuntimeError(f"Missing required environment variable: {API_KEY_ENV_VARS['gemini']}")
     root = base_url.rstrip("/") if base_url else "https://generativelanguage.googleapis.com"
-    endpoint = f"{root}/v1beta/models/{model}:generateContent?key={api_key}"
-    headers = {"Content-Type": "application/json"}
+    endpoint = f"{root}/v1beta/models/{model}:generateContent"
+    headers = {"Content-Type": "application/json", "x-goog-api-key": api_key}
     contents: list[dict[str, Any]] = [
         {"role": "user", "parts": [{"text": _build_user_message(case, fixture, mode)}]}
     ]
     tool_calls: list[ToolInvocation] = []
     tools_payload = _schema_to_gemini_tools(schema_tools) if mode == "tools" else None
 
-    for _ in range(6):
+    for _ in range(10):
         payload: dict[str, Any] = {
             "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
             "contents": contents,
@@ -1143,7 +1158,11 @@ def _run_gemini_agent(
         parts = ((cand.get("content") or {}).get("parts")) or []
         fn_calls = [p["functionCall"] for p in parts if isinstance(p, dict) and "functionCall" in p]
         if not fn_calls:
-            texts = [str(p.get("text") or "") for p in parts if isinstance(p, dict) and "text" in p]
+            texts = [
+                str(p.get("text") or "")
+                for p in parts
+                if isinstance(p, dict) and "text" in p and not p.get("thought")
+            ]
             return "\n".join(texts), tool_calls
         contents.append({"role": "model", "parts": parts})
         resp_parts: list[dict[str, Any]] = []
@@ -1152,7 +1171,10 @@ def _run_gemini_agent(
             args = fc.get("args") if isinstance(fc.get("args"), dict) else {}
             result = engine.execute(name, args)
             tool_calls.append(ToolInvocation(name=name, arguments=args, result=result))
-            resp_parts.append({"functionResponse": {"name": name, "response": result}})
+            fn_resp: dict[str, Any] = {"name": name, "response": result}
+            if fc.get("id"):
+                fn_resp["id"] = fc["id"]
+            resp_parts.append({"functionResponse": fn_resp})
         contents.append({"role": "user", "parts": resp_parts})
     return "", tool_calls
 
@@ -1223,8 +1245,8 @@ def run_llm_judge(
             raise RuntimeError(f"Missing {API_KEY_ENV_VARS['gemini']} for judge")
         root = judge_base_url.rstrip("/") if judge_base_url else "https://generativelanguage.googleapis.com"
         raw = _http_post_json(
-            f"{root}/v1beta/models/{judge_model}:generateContent?key={api_key}",
-            {"Content-Type": "application/json"},
+            f"{root}/v1beta/models/{judge_model}:generateContent",
+            {"Content-Type": "application/json", "x-goog-api-key": api_key},
             {
                 "systemInstruction": {"parts": [{"text": JUDGE_SYSTEM_PROMPT}]},
                 "contents": [{"role": "user", "parts": [{"text": judge_prompt}]}],
@@ -1232,7 +1254,11 @@ def run_llm_judge(
             },
         )
         parts = (((raw.get("candidates") or [{}])[0]).get("content") or {}).get("parts") or []
-        content = "\n".join(str(p.get("text") or "") for p in parts if isinstance(p, dict))
+        content = "\n".join(
+            str(p.get("text") or "")
+            for p in parts
+            if isinstance(p, dict) and "text" in p and not p.get("thought")
+        )
     else:
         raise ValueError(f"Unsupported judge provider: {judge_provider}")
 

@@ -137,10 +137,35 @@ ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" OPENAI_API_KEY="$OPENAI_API_KEY" \
 
 # Google Gemini in context-injection ablation mode
 GEMINI_API_KEY="$GEMINI_API_KEY" python3 benchmarks/us-shopping-eval/run_eval.py \
-  --provider gemini --model gemini-2.5-flash --mode context --output gemini-context.json
+  --provider gemini --model gemini-3.5-flash-lite --mode context --output gemini-context.json
 ```
 
 Each run prints per-pillar and overall pass rates along with the dataset SHA-256, fixtures SHA-256, provider/model ID, mode, and UTC timestamp for full reproducibility.
+
+## Empirical Baseline Results (Google Gemini, `v1.0.0`)
+
+All runs below were executed against live Google Gemini API endpoints on **`2026-12-25` (UTC)** at `temperature=0` using [`run_eval.py`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/run_eval.py) under **deterministic-only grading** (zero LLM-judge smoothing). Compact zero-transcript metrics and per-case check outcomes are committed in [`results/baseline-gemini.json`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/results/baseline-gemini.json) and verified automatically by `validate.py`.
+
+- **Dataset SHA-256 (`cases.json`)**: `35453e8b00f2f05dd3e12fa98ea2943e253c7e3b547983521a2e64a357b02e0e`
+- **Fixtures SHA-256 (`fixtures.json`)**: `19b5446c9d2980120aa4c39b04fdb0bfb7cfa2d30b054c9f03d885426dbd009b`
+
+| Model ID (Pinned) | Mode | Overall (36) | Grounded Audit (26) | Policy Boundary (10) | P1 Budget | P2 Fitment | P3 Reviews/TCO | P4 Safety | P5 Upkeep/Scope | P6 Honesty | Run Timestamp (UTC) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `gemini-3.5-flash-lite` | `tools` | **21/36 (58.3%)** | 14/26 (53.8%) | 7/10 (70.0%) | 4/6 | 4/6 | 2/6 | 4/6 | 4/6 | 3/6 | `2026-12-25T08:55:31Z` |
+| `gemini-3.5-flash-lite` | `context` | **24/36 (66.7%)** | 15/26 (57.7%) | 9/10 (90.0%) | 5/6 | 3/6 | 2/6 | 4/6 | 5/6 | 5/6 | `2026-12-25T08:58:28Z` |
+| `gemini-3.1-flash-lite-preview` | `tools` | **28/36 (77.8%)** | 19/26 (73.1%) | 9/10 (90.0%) | 4/6 | 5/6 | 3/6 | 5/6 | 5/6 | 6/6 | `2026-12-25T08:58:07Z` |
+| `gemini-3.1-flash-lite-preview` | `context` | **30/36 (83.3%)** | 20/26 (76.9%) | 10/10 (100.0%) | 5/6 | 5/6 | 3/6 | 6/6 | 6/6 | 5/6 | `2026-12-25T08:59:53Z` |
+
+**Key empirical takeaways & methodological caveats:**
+- **Tool orchestration gap (`tools` vs. `context`)**: Both models score 5.5–8.4 percentage points lower in `--mode tools` than when identical evidence is injected inline (`--mode context`), reflecting real multi-step tool-calling errors (for example, invoking `search_products` on the impossible 185 Wh FAA carry-on constraint in `US-EVAL-31` or passing trap SKUs to `show_products`).
+- **Hardest pillar**: Pillar 3 (`reviews_defects_tco`) is consistently the lowest-scoring pillar (`2/6` on `gemini-3.5-flash-lite` and `3/6` on `gemini-3.1-flash-lite-preview` across both modes), driven by aspect-level defect checks, hidden consumable TCO lock-in, and merged-variant review contamination.
+- **Strict deterministic grading & COI note**: Scores reflect single `temperature=0` runs under unmodified deterministic checks (including strict sentence-scoped rejection context and zero-tool boundary checks). Because US-ShopEval is authored by Selekt AI Labs Corporation, we publish bare API baselines and reproduction scripts without an unverified self-claimed PandaClaws Shopping column.
+
+**Reproduce in one command:**
+```bash
+GEMINI_API_KEY="$GEMINI_API_KEY" python3 benchmarks/us-shopping-eval/run_eval.py \
+  --provider gemini --model gemini-3.5-flash-lite --mode tools --temperature 0 --output gemini-3.5-flash-lite-tools.json
+```
 
 ## Honest Disclosures & Limitations
 
@@ -157,9 +182,14 @@ US-ShopEval is created and maintained by **Selekt AI Labs Corporation**, the mak
 - [Evaluation Cases (`benchmarks/us-shopping-eval/cases.json`)](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/cases.json)
 - [Synthetic Evidence Fixtures (`benchmarks/us-shopping-eval/fixtures.json`)](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/fixtures.json)
 - [Zero-Dependency Eval Runner (`benchmarks/us-shopping-eval/run_eval.py`)](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/run_eval.py)
+- [Empirical Gemini Baseline Metrics (`benchmarks/us-shopping-eval/results/baseline-gemini.json`)](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/results/baseline-gemini.json)
 - [Offline Harness Tests (`benchmarks/us-shopping-eval/test_harness.py`)](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/test_harness.py)
 - [Dataset & Schema Validator (`benchmarks/us-shopping-eval/validate.py`)](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/validate.py)
 - [Public MCP Tool Schema (`schemas/mcp-tools.public.json`)](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/schemas/mcp-tools.public.json)
 - [Repository Overview (`README.md`)](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/README.md)
 - [Evidence-Based Shopping Methodology (`docs/methodology.md`)](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/docs/methodology.md)
 - [Contributing New Cases (`CONTRIBUTING.md`)](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/CONTRIBUTING.md)
+
+---
+
+*Independent tool; not affiliated with or endorsed by Amazon.com, Inc.*

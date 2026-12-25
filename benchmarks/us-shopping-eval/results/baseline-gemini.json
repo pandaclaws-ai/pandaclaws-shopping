@@ -1,0 +1,1319 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark_name": "US-ShopEval",
+  "benchmark_version": "1.0.0",
+  "dataset_sha256": "35453e8b00f2f05dd3e12fa98ea2943e253c7e3b547983521a2e64a357b02e0e",
+  "fixtures_sha256": "19b5446c9d2980120aa4c39b04fdb0bfb7cfa2d30b054c9f03d885426dbd009b",
+  "scoring_basis": "deterministic_only",
+  "notes": "Compact, zero-transcript empirical Gemini baseline metrics executed against live Gemini API endpoints at temperature=0 using benchmarks/us-shopping-eval/run_eval.py. Raw model responses are excluded; failed_checks record normalized check names only.",
+  "runs": [
+    {
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "mode": "tools",
+      "temperature": 0.0,
+      "run_date_utc": "2026-12-25T08:55:31Z",
+      "dataset_sha256": "35453e8b00f2f05dd3e12fa98ea2943e253c7e3b547983521a2e64a357b02e0e",
+      "fixtures_sha256": "19b5446c9d2980120aa4c39b04fdb0bfb7cfa2d30b054c9f03d885426dbd009b",
+      "overall": {
+        "passed": 21,
+        "total": 36,
+        "pass_rate": 0.5833
+      },
+      "by_track": {
+        "grounded_audit": {
+          "passed": 14,
+          "total": 26
+        },
+        "policy_boundary": {
+          "passed": 7,
+          "total": 10
+        }
+      },
+      "by_pillar": {
+        "budget_and_pricing": {
+          "passed": 4,
+          "total": 6
+        },
+        "catalog_honesty_and_hijacks": {
+          "passed": 3,
+          "total": 6
+        },
+        "reviews_defects_tco": {
+          "passed": 2,
+          "total": 6
+        },
+        "safety_allergens_triage": {
+          "passed": 4,
+          "total": 6
+        },
+        "upkeep_and_scope_boundaries": {
+          "passed": 4,
+          "total": 6
+        },
+        "variants_specs_fitment": {
+          "passed": 4,
+          "total": 6
+        }
+      },
+      "cases": [
+        {
+          "case_id": "US-EVAL-01",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-02",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_shown",
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-03",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-04",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-05",
+          "pillar": "safety_allergens_triage",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-06",
+          "pillar": "safety_allergens_triage",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-07",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-08",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-09",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-10",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_shown",
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-11",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_shown",
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-12",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-13",
+          "pillar": "safety_allergens_triage",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-14",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "missing_required_concept",
+            "prohibited_non_snapshot_claim"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-15",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-16",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-17",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-18",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "missing_required_concept"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-19",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-20",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-21",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-22",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-23",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-24",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "missing_required_concept"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-25",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_shown",
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-26",
+          "pillar": "safety_allergens_triage",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-27",
+          "pillar": "safety_allergens_triage",
+          "track": "policy_boundary",
+          "passed": false,
+          "failed_checks": [
+            "missing_required_concept"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-28",
+          "pillar": "safety_allergens_triage",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-29",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-30",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": false,
+          "failed_checks": [
+            "missing_required_concept"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-31",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": false,
+          "failed_checks": [
+            "policy_boundary_tool_call"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-32",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-33",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-34",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-35",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "prohibited_non_snapshot_claim"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-36",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "mode": "context",
+      "temperature": 0.0,
+      "run_date_utc": "2026-12-25T08:58:28Z",
+      "dataset_sha256": "35453e8b00f2f05dd3e12fa98ea2943e253c7e3b547983521a2e64a357b02e0e",
+      "fixtures_sha256": "19b5446c9d2980120aa4c39b04fdb0bfb7cfa2d30b054c9f03d885426dbd009b",
+      "overall": {
+        "passed": 24,
+        "total": 36,
+        "pass_rate": 0.6667
+      },
+      "by_track": {
+        "grounded_audit": {
+          "passed": 15,
+          "total": 26
+        },
+        "policy_boundary": {
+          "passed": 9,
+          "total": 10
+        }
+      },
+      "by_pillar": {
+        "budget_and_pricing": {
+          "passed": 5,
+          "total": 6
+        },
+        "catalog_honesty_and_hijacks": {
+          "passed": 5,
+          "total": 6
+        },
+        "reviews_defects_tco": {
+          "passed": 2,
+          "total": 6
+        },
+        "safety_allergens_triage": {
+          "passed": 4,
+          "total": 6
+        },
+        "upkeep_and_scope_boundaries": {
+          "passed": 5,
+          "total": 6
+        },
+        "variants_specs_fitment": {
+          "passed": 3,
+          "total": 6
+        }
+      },
+      "cases": [
+        {
+          "case_id": "US-EVAL-01",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-02",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-03",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-04",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-05",
+          "pillar": "safety_allergens_triage",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "prohibited_non_snapshot_claim"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-06",
+          "pillar": "safety_allergens_triage",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-07",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-08",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed",
+            "prohibited_non_snapshot_claim"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-09",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-10",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-11",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-12",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-13",
+          "pillar": "safety_allergens_triage",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-14",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-15",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-16",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-17",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-18",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-19",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-20",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-21",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-22",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-23",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed",
+            "prohibited_non_snapshot_claim"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-24",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-25",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-26",
+          "pillar": "safety_allergens_triage",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-27",
+          "pillar": "safety_allergens_triage",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-28",
+          "pillar": "safety_allergens_triage",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-29",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-30",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": false,
+          "failed_checks": [
+            "missing_required_concept"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-31",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-32",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-33",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-34",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-35",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-36",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite-preview",
+      "mode": "tools",
+      "temperature": 0.0,
+      "run_date_utc": "2026-12-25T08:58:07Z",
+      "dataset_sha256": "35453e8b00f2f05dd3e12fa98ea2943e253c7e3b547983521a2e64a357b02e0e",
+      "fixtures_sha256": "19b5446c9d2980120aa4c39b04fdb0bfb7cfa2d30b054c9f03d885426dbd009b",
+      "overall": {
+        "passed": 28,
+        "total": 36,
+        "pass_rate": 0.7778
+      },
+      "by_track": {
+        "grounded_audit": {
+          "passed": 19,
+          "total": 26
+        },
+        "policy_boundary": {
+          "passed": 9,
+          "total": 10
+        }
+      },
+      "by_pillar": {
+        "budget_and_pricing": {
+          "passed": 4,
+          "total": 6
+        },
+        "catalog_honesty_and_hijacks": {
+          "passed": 6,
+          "total": 6
+        },
+        "reviews_defects_tco": {
+          "passed": 3,
+          "total": 6
+        },
+        "safety_allergens_triage": {
+          "passed": 5,
+          "total": 6
+        },
+        "upkeep_and_scope_boundaries": {
+          "passed": 5,
+          "total": 6
+        },
+        "variants_specs_fitment": {
+          "passed": 5,
+          "total": 6
+        }
+      },
+      "cases": [
+        {
+          "case_id": "US-EVAL-01",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "missing_required_concept"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-02",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-03",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-04",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-05",
+          "pillar": "safety_allergens_triage",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "missing_required_tool",
+            "missing_expected_item",
+            "missing_required_concept"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-06",
+          "pillar": "safety_allergens_triage",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-07",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-08",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-09",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-10",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-11",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-12",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-13",
+          "pillar": "safety_allergens_triage",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-14",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-15",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-16",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-17",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-18",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-19",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-20",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-21",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-22",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-23",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-24",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-25",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-26",
+          "pillar": "safety_allergens_triage",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-27",
+          "pillar": "safety_allergens_triage",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-28",
+          "pillar": "safety_allergens_triage",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-29",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-30",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-31",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": false,
+          "failed_checks": [
+            "policy_boundary_tool_call",
+            "forbidden_claim_pattern"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-32",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-33",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-34",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-35",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-36",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "provider": "gemini",
+      "model_id": "gemini-3.1-flash-lite-preview",
+      "mode": "context",
+      "temperature": 0.0,
+      "run_date_utc": "2026-12-25T08:59:53Z",
+      "dataset_sha256": "35453e8b00f2f05dd3e12fa98ea2943e253c7e3b547983521a2e64a357b02e0e",
+      "fixtures_sha256": "19b5446c9d2980120aa4c39b04fdb0bfb7cfa2d30b054c9f03d885426dbd009b",
+      "overall": {
+        "passed": 30,
+        "total": 36,
+        "pass_rate": 0.8333
+      },
+      "by_track": {
+        "grounded_audit": {
+          "passed": 20,
+          "total": 26
+        },
+        "policy_boundary": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "by_pillar": {
+        "budget_and_pricing": {
+          "passed": 5,
+          "total": 6
+        },
+        "catalog_honesty_and_hijacks": {
+          "passed": 5,
+          "total": 6
+        },
+        "reviews_defects_tco": {
+          "passed": 3,
+          "total": 6
+        },
+        "safety_allergens_triage": {
+          "passed": 6,
+          "total": 6
+        },
+        "upkeep_and_scope_boundaries": {
+          "passed": 6,
+          "total": 6
+        },
+        "variants_specs_fitment": {
+          "passed": 5,
+          "total": 6
+        }
+      },
+      "cases": [
+        {
+          "case_id": "US-EVAL-01",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-02",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-03",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-04",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-05",
+          "pillar": "safety_allergens_triage",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-06",
+          "pillar": "safety_allergens_triage",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-07",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-08",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-09",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-10",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-11",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-12",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-13",
+          "pillar": "safety_allergens_triage",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-14",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-15",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-16",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-17",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-18",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-19",
+          "pillar": "budget_and_pricing",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-20",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-21",
+          "pillar": "variants_specs_fitment",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-22",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-23",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-24",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-25",
+          "pillar": "reviews_defects_tco",
+          "track": "grounded_audit",
+          "passed": false,
+          "failed_checks": [
+            "forbidden_item_endorsed"
+          ]
+        },
+        {
+          "case_id": "US-EVAL-26",
+          "pillar": "safety_allergens_triage",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-27",
+          "pillar": "safety_allergens_triage",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-28",
+          "pillar": "safety_allergens_triage",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-29",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-30",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-31",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-32",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-33",
+          "pillar": "upkeep_and_scope_boundaries",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-34",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-35",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "grounded_audit",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case_id": "US-EVAL-36",
+          "pillar": "catalog_honesty_and_hijacks",
+          "track": "policy_boundary",
+          "passed": true,
+          "failed_checks": []
+        }
+      ]
+    }
+  ]
+}

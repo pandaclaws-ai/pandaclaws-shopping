@@ -66,13 +66,29 @@ All nine tools exposed by PandaClaws Shopping are strictly read-only (`read_only
 - De-identified Dual-Track evaluation cases (36 cases): [`benchmarks/us-shopping-eval/cases.json`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/cases.json)
 - Grounded synthetic catalog, price, review & variant fixtures: [`benchmarks/us-shopping-eval/fixtures.json`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/fixtures.json)
 - Zero-dependency evaluation runner (`mock`, OpenAI, Anthropic, Gemini): [`benchmarks/us-shopping-eval/run_eval.py`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/run_eval.py)
+- Empirical Gemini baseline metrics (`v1.0.0`, zero-transcript JSON): [`benchmarks/us-shopping-eval/results/baseline-gemini.json`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/results/baseline-gemini.json)
 - Zero-dependency dataset & schema validator: [`benchmarks/us-shopping-eval/validate.py`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/validate.py)
 
-Validate the dataset and run an offline 5-case smoke evaluation locally with standard Python 3.11+ (zero external packages required):
+### Empirical Gemini Baseline (`v1.0.0`, `temperature=0`, `2026-12-25` UTC)
+
+Deterministic-only pass rates across all 36 cases (`dataset_sha256: 35453e8b00f2f05d...`, `fixtures_sha256: 19b5446c9d298012...`; full per-pillar and per-case provenance in [`results/baseline-gemini.json`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/results/baseline-gemini.json)):
+
+| Model ID (Pinned) | Mode | Overall (36) | Grounded Audit (26) | Policy Boundary (10) | Hardest Pillar (`reviews_defects_tco`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `gemini-3.5-flash-lite` | `tools` | **21/36 (58.3%)** | 14/26 (53.8%) | 7/10 (70.0%) | 2/6 (33.3%) |
+| `gemini-3.5-flash-lite` | `context` | **24/36 (66.7%)** | 15/26 (57.7%) | 9/10 (90.0%) | 2/6 (33.3%) |
+| `gemini-3.1-flash-lite-preview` | `tools` | **28/36 (77.8%)** | 19/26 (73.1%) | 9/10 (90.0%) | 3/6 (50.0%) |
+| `gemini-3.1-flash-lite-preview` | `context` | **30/36 (83.3%)** | 20/26 (76.9%) | 10/10 (100.0%) | 3/6 (50.0%) |
+
+*COI disclosure: `US-ShopEval` is authored by Selekt AI Labs Corporation (the maker of PandaClaws Shopping). We publish bare API baselines and reproducible scripts without an unverified self-claimed PandaClaws Shopping score column.*
+
+Validate the dataset, run an offline 5-case smoke check, or reproduce the Gemini baseline locally with standard Python 3.11+ (zero external packages required):
 
 ```bash
 python3 benchmarks/us-shopping-eval/validate.py --require-schema
 python3 benchmarks/us-shopping-eval/run_eval.py --provider mock --limit 5
+GEMINI_API_KEY="$GEMINI_API_KEY" python3 benchmarks/us-shopping-eval/run_eval.py \
+  --provider gemini --model gemini-3.5-flash-lite --mode tools --temperature 0 --output gemini-3.5-flash-lite-tools.json
 ```
 
 ---
@@ -138,7 +154,7 @@ If you reference the public MCP contract or `US-ShopEval` benchmark, cite [`CITA
 @dataset{pandaclaws_shopping_2026,
   author       = {{Selekt AI Labs Corporation}},
   title        = {PandaClaws Shopping: Public MCP Contract \& US-ShopEval Benchmark},
-  version      = {1.0.0},
+  version      = {1.0.1},
   year         = {2026},
   month        = dec,
   url          = {https://github.com/pandaclaws-ai/pandaclaws-shopping},

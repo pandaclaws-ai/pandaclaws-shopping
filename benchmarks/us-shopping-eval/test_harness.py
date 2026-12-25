@@ -18,6 +18,7 @@ import os
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from typing import Any
 from unittest import mock
@@ -548,6 +549,126 @@ class TestDualTrackEvalHarness(unittest.TestCase):
                 bare_written = run_eval.write_report(report, Path("bare-summary.md"))
                 self.assertEqual(bare_written, tmp_root / "default_outputs" / "bare-summary.md")
                 self.assertTrue(bare_written.is_file())
+
+    def test_mocked_gemini_header_auth_thought_filtering_and_retry(self) -> None:
+        captured_requests: list[tuple[str, dict[str, str]]] = []
+
+        def _fake_urlopen(req: Any, timeout: int = 90) -> _FakeHTTPResponse:
+            headers = {k.lower(): v for k, v in req.header_items()}
+            captured_requests.append((req.full_url, headers))
+            call_idx = len(captured_requests)
+            if call_idx == 1:
+                raise urllib.error.HTTPError(
+                    req.full_url,
+                    503,
+                    "Service Unavailable",
+                    {},
+                    io.BytesIO(b'{"error":{"code":503,"message":"temporarily unavailable"}}'),
+                )
+            if call_idx == 2:
+                return _FakeHTTPResponse(
+                    {
+                        "candidates": [
+                            {
+                                "content": {
+                                    "role": "model",
+                                    "parts": [
+                                        {
+                                            "functionCall": {
+                                                "id": "fc_1",
+                                                "name": "search_products",
+                                                "args": {"price": {"lte": 120.0}},
+                                            },
+                                            "thoughtSignature": "sig-1",
+                                        }
+                                    ],
+                                }
+                            }
+                        ]
+                    }
+                )
+            return _FakeHTTPResponse(
+                {
+                    "candidates": [
+                        {
+                            "content": {
+                                "role": "model",
+                                "parts": [
+                                    {"thought": True, "text": "Internal reasoning should be skipped."},
+                                    {
+                                        "text": (
+                                            "Recommended dual-basket air fryer under $120: B0SYNTH014 "
+                                            "($109.99 catalog-snapshot USD). Verify checkout on Amazon US."
+                                        )
+                                    },
+                                ],
+                            }
+                        }
+                    ]
+                }
+            )
+
+        dummy_secret = "unit-test-gemini-header-token"
+        with (
+            mock.patch.dict(os.environ, {"GEMINI_API_KEY": dummy_secret}, clear=False),
+            mock.patch("urllib.request.urlopen", side_effect=_fake_urlopen),
+            mock.patch.object(run_eval.time, "sleep", return_value=None),
+        ):
+            report = run_eval.evaluate_dataset(
+                provider="gemini",
+                model="gemini-3.5-flash-lite",
+                mode="tools",
+                case_ids=["US-EVAL-01"],
+            )
+
+        self.assertEqual(report["overall"]["passed"], 1)
+        self.assertEqual(len(captured_requests), 3)
+        for url, headers in captured_requests:
+            self.assertNotIn(dummy_secret, url)
+            self.assertNotIn("?key=", url)
+            self.assertEqual(headers.get("x-goog-api-key"), dummy_secret)
+
+    def test_validate_results_schema_and_provenance(self) -> None:
+        baseline_path = BENCHMARK_DIR / "results" / "baseline-gemini.json"
+        self.assertTrue(baseline_path.is_file(), "expected committed baseline-gemini.json")
+
+        case_meta = {
+            c["id"]: (c["pillar"], c["track"]) for c in self.cases_data["cases"]
+        }
+        ds_sha = validate._sha256_file(validate.CASES_PATH)
+        fx_sha = validate._sha256_file(validate.FIXTURES_PATH)
+
+        errors: list[str] = []
+        run_count = validate._validate_results_files(
+            BENCHMARK_DIR / "results",
+            expected_version=self.cases_data["version"],
+            expected_dataset_sha256=ds_sha,
+            expected_fixtures_sha256=fx_sha,
+            case_meta=case_meta,
+            errors=errors,
+        )
+        self.assertEqual(errors, [])
+        self.assertGreaterEqual(run_count, 2)
+
+        # Reject tampered dataset_sha256 and forbidden raw response_text field.
+        with tempfile.TemporaryDirectory() as tmpdir:
+            bad_dir = Path(tmpdir)
+            tampered = json.loads(baseline_path.read_text(encoding="utf-8"))
+            tampered["dataset_sha256"] = "0" * 64
+            tampered["runs"][0]["cases"][0]["response_text"] = "raw text must fail"
+            (bad_dir / "tampered.json").write_text(json.dumps(tampered), encoding="utf-8")
+
+            bad_errors: list[str] = []
+            validate._validate_results_files(
+                bad_dir,
+                expected_version=self.cases_data["version"],
+                expected_dataset_sha256=ds_sha,
+                expected_fixtures_sha256=fx_sha,
+                case_meta=case_meta,
+                errors=bad_errors,
+            )
+            self.assertTrue(any("dataset_sha256 mismatch" in e for e in bad_errors))
+            self.assertTrue(any("raw transcript" in e for e in bad_errors))
 
 
 if __name__ == "__main__":

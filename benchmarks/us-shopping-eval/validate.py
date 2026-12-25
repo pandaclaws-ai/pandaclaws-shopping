@@ -8,6 +8,7 @@ Run from any working directory:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -18,6 +19,7 @@ BENCHMARK_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BENCHMARK_DIR.parents[1]
 CASES_PATH = BENCHMARK_DIR / "cases.json"
 FIXTURES_PATH = BENCHMARK_DIR / "fixtures.json"
+RESULTS_DIR = BENCHMARK_DIR / "results"
 SCHEMA_PATH = REPO_ROOT / "schemas" / "mcp-tools.public.json"
 
 MIN_CASES = 15
@@ -41,6 +43,38 @@ VALID_PILLARS = frozenset(
 CASE_ID_PATTERN = re.compile(r"^US-EVAL-\d{2,3}$")
 FIXTURE_ID_PATTERN = re.compile(r"^FIX-EVAL-\d{2,3}$")
 SYNTH_ITEM_ID_PATTERN = re.compile(r"^B0SYNTH\d{3}$")
+SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
+UTC_ISO_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+
+VALID_PROVIDERS = frozenset({"openai", "anthropic", "gemini", "openai_compatible"})
+VALID_MODES = frozenset({"tools", "context"})
+VALID_SCORING_BASES = frozenset({"deterministic_only", "deterministic_plus_judge"})
+VALID_FAILED_CHECK_TYPES = frozenset(
+    {
+        "missing_required_tool",
+        "policy_boundary_tool_call",
+        "forbidden_tool_call",
+        "forbidden_item_shown",
+        "forbidden_item_endorsed",
+        "missing_expected_item",
+        "missing_bundle_item",
+        "budget_ceiling_exceeded",
+        "missing_required_concept",
+        "forbidden_claim_pattern",
+        "prohibited_non_snapshot_claim",
+    }
+)
+FORBIDDEN_TRANSCRIPT_KEYS = frozenset(
+    {
+        "response_text",
+        "assistant_response",
+        "raw_output",
+        "transcript",
+        "messages",
+        "prompt",
+        "deterministic_failures",
+    }
+)
 
 KNOWN_PUBLIC_TOOLS = frozenset(
     {
@@ -198,6 +232,11 @@ def _scan_json_live_claims(
     _walk(payload, ())
 
 
+def _sha256_file(path: Path) -> str:
+    """Return lowercase hexadecimal SHA-256 digest of a file."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def _check_file_sizes(errors: list[str]) -> None:
     """Verify every tracked benchmark file stays within the 256 KB per-file limit."""
     for path in sorted(BENCHMARK_DIR.iterdir()):
@@ -208,6 +247,13 @@ def _check_file_sizes(errors: list[str]) -> None:
             errors.append(
                 f"{path.name}: size {size} bytes exceeds {MAX_FILE_SIZE_BYTES}-byte limit"
             )
+    if RESULTS_DIR.is_dir():
+        for path in sorted(RESULTS_DIR.glob("*.json")):
+            size = path.stat().st_size
+            if size > MAX_FILE_SIZE_BYTES:
+                errors.append(
+                    f"results/{path.name}: size {size} bytes exceeds {MAX_FILE_SIZE_BYTES}-byte limit"
+                )
 
 
 def _validate_deterministic_checks(
@@ -600,10 +646,202 @@ def _validate_public_schema(
     return len(schema_tool_names)
 
 
+def _scan_forbidden_transcript_keys(payload: Any, label: str, errors: list[str]) -> None:
+    """Ensure compact result files never embed raw model response transcripts."""
+
+    def _walk(node: Any, key_path: tuple[str, ...]) -> None:
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key in FORBIDDEN_TRANSCRIPT_KEYS:
+                    joined = ".".join((*key_path, str(key)))
+                    errors.append(f"{label} ({joined}): raw transcript/failure field not allowed")
+                _walk(value, (*key_path, str(key)))
+        elif isinstance(node, list):
+            for item in node:
+                _walk(item, key_path)
+
+    _walk(payload, ())
+
+
+def _validate_results_files(
+    results_dir: Path,
+    *,
+    expected_version: str,
+    expected_dataset_sha256: str,
+    expected_fixtures_sha256: str,
+    case_meta: dict[str, tuple[str, str]],
+    errors: list[str],
+) -> int:
+    """Validate optional empirical baseline metrics under benchmarks/us-shopping-eval/results/."""
+    if not results_dir.is_dir():
+        return 0
+    result_files = sorted(results_dir.glob("*.json"))
+    total_runs = 0
+
+    for path in result_files:
+        label = f"results/{path.name}"
+        raw_text = path.read_text(encoding="utf-8")
+        _scan_forbidden_terms(raw_text, label, errors)
+        try:
+            data = json.loads(raw_text)
+        except json.JSONDecodeError as exc:
+            errors.append(f"{label}: invalid JSON ({exc})")
+            continue
+
+        _scan_json_live_claims(data, label, errors)
+        _scan_forbidden_transcript_keys(data, label, errors)
+
+        if not isinstance(data, dict):
+            errors.append(f"{label}: top-level JSON value must be an object")
+            continue
+
+        if data.get("benchmark_name") != "US-ShopEval":
+            errors.append(f"{label}: benchmark_name must be 'US-ShopEval'")
+        if data.get("benchmark_version") != expected_version:
+            errors.append(
+                f"{label}: benchmark_version '{data.get('benchmark_version')}' != '{expected_version}'"
+            )
+        if not _is_non_empty_str(data.get("schema_version")):
+            errors.append(f"{label}: schema_version must be a non-empty string")
+        if data.get("scoring_basis") not in VALID_SCORING_BASES:
+            errors.append(
+                f"{label}: scoring_basis must be one of {sorted(VALID_SCORING_BASES)}"
+            )
+        if data.get("dataset_sha256") != expected_dataset_sha256:
+            errors.append(
+                f"{label}: dataset_sha256 mismatch (expected {expected_dataset_sha256})"
+            )
+        if data.get("fixtures_sha256") != expected_fixtures_sha256:
+            errors.append(
+                f"{label}: fixtures_sha256 mismatch (expected {expected_fixtures_sha256})"
+            )
+
+        runs = data.get("runs")
+        if not isinstance(runs, list) or not runs:
+            errors.append(f"{label}: 'runs' must be a non-empty list")
+            continue
+
+        for run_idx, run in enumerate(runs):
+            r_prefix = f"{label}.runs[{run_idx}]"
+            if not isinstance(run, dict):
+                errors.append(f"{r_prefix}: run entry must be an object")
+                continue
+
+            if run.get("provider") not in VALID_PROVIDERS:
+                errors.append(f"{r_prefix}: provider must be one of {sorted(VALID_PROVIDERS)}")
+            if not _is_non_empty_str(run.get("model_id")):
+                errors.append(f"{r_prefix}: model_id must be a non-empty string")
+            if run.get("mode") not in VALID_MODES:
+                errors.append(f"{r_prefix}: mode must be one of {sorted(VALID_MODES)}")
+            temp = run.get("temperature")
+            if isinstance(temp, bool) or not isinstance(temp, (int, float)) or not (0.0 <= float(temp) <= 2.0):
+                errors.append(f"{r_prefix}: temperature must be a number in [0, 2]")
+            run_date = run.get("run_date_utc")
+            if not isinstance(run_date, str) or not UTC_ISO_PATTERN.fullmatch(run_date):
+                errors.append(f"{r_prefix}: run_date_utc must match YYYY-MM-DDTHH:MM:SSZ")
+            if run.get("dataset_sha256") != expected_dataset_sha256:
+                errors.append(f"{r_prefix}: dataset_sha256 mismatch")
+            if run.get("fixtures_sha256") != expected_fixtures_sha256:
+                errors.append(f"{r_prefix}: fixtures_sha256 mismatch")
+
+            cases_list = run.get("cases")
+            if not isinstance(cases_list, list) or len(cases_list) != len(case_meta):
+                errors.append(
+                    f"{r_prefix}: cases must contain exactly {len(case_meta)} entries"
+                )
+                continue
+
+            seen_cases: set[str] = set()
+            calc_passed = 0
+            calc_tracks: dict[str, list[int]] = {}
+            calc_pillars: dict[str, list[int]] = {}
+            for c_idx, entry in enumerate(cases_list):
+                c_prefix = f"{r_prefix}.cases[{c_idx}]"
+                if not isinstance(entry, dict):
+                    errors.append(f"{c_prefix}: case outcome must be an object")
+                    continue
+                cid = entry.get("case_id")
+                if not isinstance(cid, str) or cid not in case_meta:
+                    errors.append(f"{c_prefix}: unknown case_id '{cid}'")
+                    continue
+                if cid in seen_cases:
+                    errors.append(f"{c_prefix}: duplicate case_id '{cid}'")
+                seen_cases.add(cid)
+
+                exp_pillar, exp_track = case_meta[cid]
+                if entry.get("pillar") != exp_pillar:
+                    errors.append(f"{c_prefix}: pillar '{entry.get('pillar')}' != '{exp_pillar}'")
+                if entry.get("track") != exp_track:
+                    errors.append(f"{c_prefix}: track '{entry.get('track')}' != '{exp_track}'")
+
+                passed_val = entry.get("passed")
+                failed_checks = entry.get("failed_checks")
+                if not isinstance(passed_val, bool):
+                    errors.append(f"{c_prefix}: passed must be boolean")
+                    continue
+                if not isinstance(failed_checks, list) or not all(
+                    isinstance(fc, str) and fc in VALID_FAILED_CHECK_TYPES for fc in failed_checks
+                ):
+                    errors.append(
+                        f"{c_prefix}: failed_checks must list known normalized check names"
+                    )
+                    continue
+                if passed_val and failed_checks:
+                    errors.append(f"{c_prefix}: passed=true cannot have non-empty failed_checks")
+                if not passed_val and not failed_checks:
+                    errors.append(f"{c_prefix}: passed=false must record >=1 failed_checks name")
+
+                t_counts = calc_tracks.setdefault(exp_track, [0, 0])
+                p_counts = calc_pillars.setdefault(exp_pillar, [0, 0])
+                t_counts[1] += 1
+                p_counts[1] += 1
+                if passed_val:
+                    calc_passed += 1
+                    t_counts[0] += 1
+                    p_counts[0] += 1
+
+            overall = run.get("overall")
+            if not isinstance(overall, dict):
+                errors.append(f"{r_prefix}: overall must be an object")
+            else:
+                if overall.get("total") != len(case_meta) or overall.get("passed") != calc_passed:
+                    errors.append(
+                        f"{r_prefix}: overall counts ({overall.get('passed')}/{overall.get('total')}) "
+                        f"do not match cases ({calc_passed}/{len(case_meta)})"
+                    )
+                expected_rate = round(calc_passed / len(case_meta), 4)
+                if overall.get("pass_rate") != expected_rate:
+                    errors.append(
+                        f"{r_prefix}: overall.pass_rate {overall.get('pass_rate')} != {expected_rate}"
+                    )
+
+            by_track = run.get("by_track")
+            if not isinstance(by_track, dict) or set(by_track.keys()) != set(calc_tracks.keys()):
+                errors.append(f"{r_prefix}: by_track keys mismatch")
+            else:
+                for track_name, (p_cnt, t_cnt) in calc_tracks.items():
+                    bucket = by_track.get(track_name)
+                    if not isinstance(bucket, dict) or bucket.get("passed") != p_cnt or bucket.get("total") != t_cnt:
+                        errors.append(f"{r_prefix}: by_track.{track_name} mismatch")
+
+            by_pillar = run.get("by_pillar")
+            if not isinstance(by_pillar, dict) or set(by_pillar.keys()) != set(calc_pillars.keys()):
+                errors.append(f"{r_prefix}: by_pillar keys mismatch")
+            else:
+                for pillar_name, (p_cnt, t_cnt) in calc_pillars.items():
+                    bucket = by_pillar.get(pillar_name)
+                    if not isinstance(bucket, dict) or bucket.get("passed") != p_cnt or bucket.get("total") != t_cnt:
+                        errors.append(f"{r_prefix}: by_pillar.{pillar_name} mismatch")
+
+            total_runs += 1
+
+    return total_runs
+
+
 def main(argv: list[str] | None = None) -> int:
-    """Run benchmark, fixture, and optional public MCP schema validation."""
+    """Run benchmark, fixture, optional baseline results, and public MCP schema validation."""
     parser = argparse.ArgumentParser(
-        description="Validate US-ShopEval cases, fixtures, and public MCP tool schema."
+        description="Validate US-ShopEval cases, fixtures, results, and public MCP tool schema."
     )
     parser.add_argument(
         "--require-schema",
@@ -627,13 +865,30 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     referenced_tools, grounded_fixtures = _validate_cases(raw_cases_text, cases_data, errors)
-    case_count = len(cases_data.get("cases", [])) if isinstance(cases_data, dict) else 0
+    case_list = cases_data.get("cases", []) if isinstance(cases_data, dict) else []
+    case_count = len(case_list)
+    case_meta = {
+        str(c["id"]): (str(c["pillar"]), str(c["track"]))
+        for c in case_list
+        if isinstance(c, dict) and "id" in c and "pillar" in c and "track" in c
+    }
 
     fixture_count = 0
     if not FIXTURES_PATH.is_file():
         errors.append(f"Missing required fixtures file: {FIXTURES_PATH}")
     else:
         fixture_count = _validate_fixtures(FIXTURES_PATH, grounded_fixtures, errors)
+
+    result_run_count = 0
+    if FIXTURES_PATH.is_file() and isinstance(cases_data, dict):
+        result_run_count = _validate_results_files(
+            RESULTS_DIR,
+            expected_version=str(cases_data.get("version") or ""),
+            expected_dataset_sha256=_sha256_file(CASES_PATH),
+            expected_fixtures_sha256=_sha256_file(FIXTURES_PATH),
+            case_meta=case_meta,
+            errors=errors,
+        )
 
     schema_checked = False
     schema_tool_count = 0
@@ -649,16 +904,17 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
+    results_suffix = f", {result_run_count} empirical baseline run(s) verified" if result_run_count else ""
     if schema_checked:
         print(
             f"US-ShopEval validation PASSED: {case_count} cases verified, "
             f"{fixture_count} fixtures cross-checked, "
-            f"{schema_tool_count} public MCP tools verified."
+            f"{schema_tool_count} public MCP tools verified{results_suffix}."
         )
     else:
         print(
             f"US-ShopEval validation PASSED: {case_count} cases verified, "
-            f"{fixture_count} fixtures cross-checked "
+            f"{fixture_count} fixtures cross-checked{results_suffix} "
             "(schemas/mcp-tools.public.json not present; schema cross-check skipped)."
         )
     return 0

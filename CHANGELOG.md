@@ -10,6 +10,17 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Evaluate and introduce authenticated public remote MCP access for external MCP clients (such as Claude Desktop and Cursor) once the ChatGPT App Directory release stabilizes.
 - Expand `US-ShopEval` with additional de-identified seasonal, appliance, and electronics buyer-trap scenarios via monthly minor releases.
 
+## [1.0.1] - 2026-12-25
+
+### Added
+- **Empirical Gemini Baselines (`US-ShopEval` `v1.0.0`)**: Published compact, zero-transcript empirical baseline metrics in [`benchmarks/us-shopping-eval/results/baseline-gemini.json`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/results/baseline-gemini.json) covering 4 live `temperature=0` runs across `gemini-3.5-flash-lite` (`tools`: 21/36 / 58.3%, `context`: 24/36 / 66.7%) and `gemini-3.1-flash-lite-preview` (`tools`: 28/36 / 77.8%, `context`: 30/36 / 83.3%), with dataset/fixture SHA-256 provenance, COI disclosure, and 1-command reproduction instructions in [`benchmarks/us-shopping-eval/README.md`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/README.md) and [`README.md`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/README.md).
+- **Results Schema & Provenance Validator**: Extended [`benchmarks/us-shopping-eval/validate.py`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/validate.py) to automatically validate `benchmarks/us-shopping-eval/results/*.json` schema integrity, SHA-256 provenance, internal count consistency, and zero-transcript compliance.
+
+### Fixed & Changed
+- **Gemini Runner Compatibility & Security**: Hardened [`benchmarks/us-shopping-eval/run_eval.py`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/run_eval.py) to resolve JSON Schema `$defs`/`anyOf` into Gemini function declarations, pass `GEMINI_API_KEY` via the `x-goog-api-key` HTTP header rather than query parameters, filter `thought` parts when extracting final text, forward `functionCall.id`, raise the multi-turn tool loop cap (`6 -> 10`), add bounded transient `429`/`5xx` retries, and update the default Gemini model ID to `gemini-3.5-flash-lite`.
+- **Contributor PR Ergonomics & Tests**: Relaxed exact-count bounds in [`benchmarks/us-shopping-eval/test_harness.py`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/test_harness.py) for community benchmark PRs and added unit coverage for Gemini header auth, thought filtering, transient retry handling, and `results/*.json` validation.
+- **Documentation & Compliance Polish**: Synced the 20-item FAQ ([`docs/faq.md`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/docs/faq.md)), clarified `In Directory Review` status in Q17 and consistent `ChatGPT App Directory` wording, added Amazon non-affiliation disclosure to [`benchmarks/us-shopping-eval/README.md`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/README.md), and updated citation version metadata ([`CITATION.cff`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/CITATION.cff)) while keeping the `US-ShopEval` `v1.0.0` dataset and fixture hashes unchanged.
+
 ## [1.0.0] - 2026-12-25
 
 ### Added
