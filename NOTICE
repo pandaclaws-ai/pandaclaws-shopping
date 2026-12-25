@@ -1,0 +1,22 @@
+PandaClaws Shopping — Public MCP Contract, Documentation & US-ShopEval Benchmark
+Copyright 2026 Selekt AI Labs Corporation
+
+This public repository (https://github.com/pandaclaws-ai/pandaclaws-shopping) is
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Proprietary Hosted Services Notice:
+The hosted PandaClaws Shopping backend services, catalog infrastructure, ranking
+algorithms, upstream data integrations, and proprietary prompt and UI systems are
+NOT included in this repository and remain the exclusive proprietary intellectual
+property of Selekt AI Labs Corporation.
+
+Trademark Notice (Apache License 2.0, Section 6):
+The Apache License 2.0 does not grant permission to use the trade names,
+trademarks, service marks, or product names of Selekt AI Labs Corporation
+(including "PandaClaws Shopping" and "Selekt AI Labs Corporation"), except as
+required for reasonable and customary use in describing the origin of the Work
+and reproducing the content of this NOTICE file.
+
+Independence Notice:
+PandaClaws Shopping is an independent Amazon US product research assistant and is
+not affiliated with, sponsored by, or endorsed by Amazon.com, Inc.

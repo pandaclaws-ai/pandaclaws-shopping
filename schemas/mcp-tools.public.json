@@ -1,0 +1,1563 @@
+{
+  "schema_version": "1.0.0",
+  "server_name": "pandaclaws-shopping",
+  "marketplace": "US",
+  "currency": "USD",
+  "read_only": true,
+  "pricing_basis": "catalog_snapshot",
+  "tools": [
+    {
+      "name": "search_products",
+      "read_only": true,
+      "description": "Read-only Amazon US product discovery returning up to 20 catalog-snapshot priced candidates with optional brand, budget cap, allergen, numeric, and attribute filters.",
+      "inputSchema": {
+        "$defs": {
+          "AttributeFilter": {
+            "additionalProperties": false,
+            "description": "Attribute filter matching a key against one or more option values.",
+            "properties": {
+              "key": {
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "options": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array"
+              }
+            },
+            "required": [
+              "key",
+              "options"
+            ],
+            "type": "object"
+          },
+          "NumericAttributeFilter": {
+            "additionalProperties": false,
+            "description": "Numeric attribute constraint evaluated on the same product variant (units: W, mAh, count, in, sq ft, L, dB, GB, Hz, DPI).",
+            "properties": {
+              "key": {
+                "enum": [
+                  "total_output_wattage",
+                  "battery_capacity_mah",
+                  "usb_c_pd_output_wattage",
+                  "usb_c_port_count",
+                  "usb_a_port_count",
+                  "screen_size_inches",
+                  "coverage_area_sqft",
+                  "capacity_liters",
+                  "noise_level_db",
+                  "ram_gb",
+                  "storage_gb",
+                  "refresh_rate_hz",
+                  "dpi_max"
+                ],
+                "type": "string"
+              },
+              "range": {
+                "$ref": "#/$defs/NumericRange"
+              }
+            },
+            "required": [
+              "key",
+              "range"
+            ],
+            "type": "object"
+          },
+          "NumericRange": {
+            "additionalProperties": false,
+            "description": "Inclusive numeric range requiring at least one bound (gte and/or lte).",
+            "minProperties": 1,
+            "properties": {
+              "gte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "lte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "type": "object"
+          },
+          "RatingRange": {
+            "additionalProperties": false,
+            "description": "Inclusive 0-5 star rating range.",
+            "minProperties": 1,
+            "properties": {
+              "gte": {
+                "anyOf": [
+                  {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "lte": {
+                "anyOf": [
+                  {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "type": "object"
+          },
+          "WholeNumberRange": {
+            "additionalProperties": false,
+            "description": "Inclusive non-negative integer range.",
+            "minProperties": 1,
+            "properties": {
+              "gte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "multipleOf": 1,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "lte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "multipleOf": 1,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "market": {
+            "default": "US",
+            "description": "Target marketplace code (Amazon US only: 'US').",
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[Uu][Ss]$",
+            "type": "string"
+          },
+          "query_text": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[^\\S\\r\\n]*[^\\s;\\|][^;\\|\\r\\n]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Concise English product search keywords."
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Amazon US category identifier."
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional brand name filter when specified."
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/RatingRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional 0-5 average rating range filter."
+          },
+          "rating_count": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/WholeNumberRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional review count range filter."
+          },
+          "price": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/NumericRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Catalog-snapshot USD price bounds (typically price.lte as a budget cap)."
+          },
+          "month_sales": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/WholeNumberRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional estimated monthly sales range filter."
+          },
+          "excluded_allergens": {
+            "description": "Allergens to exclude using affirmative free-from checks.",
+            "items": {
+              "maxLength": 100,
+              "minLength": 1,
+              "pattern": "^\\s*[A-Za-z0-9]+(?:[ -]+[A-Za-z0-9]+)*\\s*$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "excluded_item_ids": {
+            "description": "Item IDs or ASINs to exclude from results.",
+            "items": {
+              "maxLength": 15,
+              "minLength": 10,
+              "not": {
+                "pattern": "\n"
+              },
+              "pattern": "^(?:[pP][0-9A-Za-z]{14}|[A-Za-z0-9]{10})$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "excluded_brands": {
+            "description": "Brand names to exclude from results.",
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "include_attribute": {
+            "default": false,
+            "description": "Include available attribute keys and options in the response.",
+            "type": "boolean"
+          },
+          "numeric_filters": {
+            "description": "Hard numeric specification bounds evaluated on the same variant.",
+            "items": {
+              "$ref": "#/$defs/NumericAttributeFilter"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "attribute_filters": {
+            "description": "Optional attribute preferences used to prioritize matching candidates.",
+            "items": {
+              "$ref": "#/$defs/AttributeFilter"
+            },
+            "maxItems": 20,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_product",
+      "read_only": true,
+      "description": "Read-only batch lookup returning structured catalog-snapshot facts, features, attributes, and pricing metadata for 1-100 Amazon US item IDs or ASINs.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "item_ids": {
+            "description": "Ordered list of 1-100 product item_ids or 10-character ASINs.",
+            "items": {
+              "maxLength": 15,
+              "minLength": 10,
+              "not": {
+                "pattern": "\n"
+              },
+              "pattern": "^(?:[pP][0-9A-Za-z]{14}|[A-Za-z0-9]{10})$",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "market": {
+            "default": "US",
+            "description": "Target marketplace code (Amazon US only: 'US').",
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[Uu][Ss]$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_ids"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "show_products",
+      "read_only": true,
+      "description": "Read-only presentation tool rendering 1-5 verified Amazon US catalog-snapshot products as interactive product cards or a compact buy bar with role labels.",
+      "inputSchema": {
+        "$defs": {
+          "NumericRange": {
+            "additionalProperties": false,
+            "description": "Inclusive numeric range requiring at least one bound (gte and/or lte).",
+            "minProperties": 1,
+            "properties": {
+              "gte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "lte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "item_ids": {
+            "description": "Ordered list of 1-5 priced product item_ids or 10-character ASINs.",
+            "items": {
+              "maxLength": 15,
+              "minLength": 10,
+              "not": {
+                "pattern": "\n"
+              },
+              "pattern": "^(?:[pP][0-9A-Za-z]{14}|[A-Za-z0-9]{10})$",
+              "type": "string"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "labels": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 48,
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional 1-to-1 short role labels aligned with item_ids."
+          },
+          "price": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/NumericRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Catalog-snapshot USD price bounds (typically price.lte as a budget cap)."
+          },
+          "excluded_item_ids": {
+            "description": "Optional item IDs or ASINs carried into detail-view related lookups.",
+            "items": {
+              "maxLength": 15,
+              "minLength": 10,
+              "not": {
+                "pattern": "\n"
+              },
+              "pattern": "^(?:[pP][0-9A-Za-z]{14}|[A-Za-z0-9]{10})$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "excluded_brands": {
+            "description": "Optional brand names carried into detail-view related lookups.",
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "layout": {
+            "default": "cards",
+            "description": "Display layout: 'cards' for product cards or 'compact' for a compact buy bar.",
+            "enum": [
+              "cards",
+              "compact"
+            ],
+            "type": "string"
+          },
+          "locale": {
+            "anyOf": [
+              {
+                "enum": [
+                  "en",
+                  "zh"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Display language code ('en' or 'zh')."
+          },
+          "market": {
+            "default": "US",
+            "description": "Target marketplace code (Amazon US only: 'US').",
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[Uu][Ss]$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_ids"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "compare_products",
+      "read_only": true,
+      "description": "Read-only side-by-side comparison of 2-5 Amazon US products across catalog-snapshot price, rating, rating count, monthly sales, and hard attribute or numeric constraints.",
+      "inputSchema": {
+        "$defs": {
+          "AttributeFilter": {
+            "additionalProperties": false,
+            "description": "Attribute filter matching a key against one or more option values.",
+            "properties": {
+              "key": {
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "options": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array"
+              }
+            },
+            "required": [
+              "key",
+              "options"
+            ],
+            "type": "object"
+          },
+          "NumericAttributeFilter": {
+            "additionalProperties": false,
+            "description": "Numeric attribute constraint evaluated on the same product variant (units: W, mAh, count, in, sq ft, L, dB, GB, Hz, DPI).",
+            "properties": {
+              "key": {
+                "enum": [
+                  "total_output_wattage",
+                  "battery_capacity_mah",
+                  "usb_c_pd_output_wattage",
+                  "usb_c_port_count",
+                  "usb_a_port_count",
+                  "screen_size_inches",
+                  "coverage_area_sqft",
+                  "capacity_liters",
+                  "noise_level_db",
+                  "ram_gb",
+                  "storage_gb",
+                  "refresh_rate_hz",
+                  "dpi_max"
+                ],
+                "type": "string"
+              },
+              "range": {
+                "$ref": "#/$defs/NumericRange"
+              }
+            },
+            "required": [
+              "key",
+              "range"
+            ],
+            "type": "object"
+          },
+          "NumericRange": {
+            "additionalProperties": false,
+            "description": "Inclusive numeric range requiring at least one bound (gte and/or lte).",
+            "minProperties": 1,
+            "properties": {
+              "gte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "lte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "type": "object"
+          },
+          "RatingRange": {
+            "additionalProperties": false,
+            "description": "Inclusive 0-5 star rating range.",
+            "minProperties": 1,
+            "properties": {
+              "gte": {
+                "anyOf": [
+                  {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "lte": {
+                "anyOf": [
+                  {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "type": "object"
+          },
+          "WholeNumberRange": {
+            "additionalProperties": false,
+            "description": "Inclusive non-negative integer range.",
+            "minProperties": 1,
+            "properties": {
+              "gte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "multipleOf": 1,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "lte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "multipleOf": 1,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "item_ids": {
+            "description": "Ordered list of 2-5 product item_ids or 10-character ASINs.",
+            "items": {
+              "maxLength": 15,
+              "minLength": 10,
+              "not": {
+                "pattern": "\n"
+              },
+              "pattern": "^(?:[pP][0-9A-Za-z]{14}|[A-Za-z0-9]{10})$",
+              "type": "string"
+            },
+            "maxItems": 5,
+            "minItems": 2,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "market": {
+            "default": "US",
+            "description": "Target marketplace code (Amazon US only: 'US').",
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[Uu][Ss]$",
+            "type": "string"
+          },
+          "dimensions": {
+            "description": "Comparison metrics to evaluate (defaults to all 4 metrics when omitted).",
+            "items": {
+              "enum": [
+                "price",
+                "rating",
+                "rating_count",
+                "month_sales"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional brand name filter when specified."
+          },
+          "category_name": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional product category name filter when specified."
+          },
+          "price": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/NumericRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Catalog-snapshot USD price bounds (typically price.lte as a budget cap)."
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/RatingRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional 0-5 average rating range filter."
+          },
+          "rating_count": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/WholeNumberRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional review count range filter."
+          },
+          "month_sales": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/WholeNumberRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional estimated monthly sales range filter."
+          },
+          "numeric_filters": {
+            "description": "Hard numeric specification bounds evaluated on the same variant.",
+            "items": {
+              "$ref": "#/$defs/NumericAttributeFilter"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "attribute_filters": {
+            "description": "Hard attribute constraints (key/options).",
+            "items": {
+              "$ref": "#/$defs/AttributeFilter"
+            },
+            "maxItems": 20,
+            "type": "array"
+          }
+        },
+        "required": [
+          "item_ids"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "analyze_reviews",
+      "read_only": true,
+      "description": "Read-only aspect-level review audit returning positive and negative mention counts and representative buyer excerpts for 1-5 Amazon US products.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "item_ids": {
+            "description": "Ordered list of 1-5 product item_ids or 10-character ASINs.",
+            "items": {
+              "maxLength": 15,
+              "minLength": 10,
+              "not": {
+                "pattern": "\n"
+              },
+              "pattern": "^(?:[pP][0-9A-Za-z]{14}|[A-Za-z0-9]{10})$",
+              "type": "string"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "market": {
+            "default": "US",
+            "description": "Target marketplace code (Amazon US only: 'US').",
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[Uu][Ss]$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_ids"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "analyze_price",
+      "read_only": true,
+      "description": "Read-only Amazon US price history analysis returning catalog-snapshot pricing and 30-, 90-, and 365-day historical price windows for 1-5 products.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "item_ids": {
+            "description": "Ordered list of 1-5 product item_ids or 10-character ASINs.",
+            "items": {
+              "maxLength": 15,
+              "minLength": 10,
+              "not": {
+                "pattern": "\n"
+              },
+              "pattern": "^(?:[pP][0-9A-Za-z]{14}|[A-Za-z0-9]{10})$",
+              "type": "string"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "market": {
+            "default": "US",
+            "description": "Target marketplace code (Amazon US only: 'US').",
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[Uu][Ss]$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_ids"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "find_related_candidates",
+      "read_only": true,
+      "description": "Read-only discovery of related, lower-priced, or upgraded Amazon US product alternatives from a base item while preserving budget and exclusion filters.",
+      "inputSchema": {
+        "$defs": {
+          "AttributeFilter": {
+            "additionalProperties": false,
+            "description": "Attribute filter matching a key against one or more option values.",
+            "properties": {
+              "key": {
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "options": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array"
+              }
+            },
+            "required": [
+              "key",
+              "options"
+            ],
+            "type": "object"
+          },
+          "NumericAttributeFilter": {
+            "additionalProperties": false,
+            "description": "Numeric attribute constraint evaluated on the same product variant (units: W, mAh, count, in, sq ft, L, dB, GB, Hz, DPI).",
+            "properties": {
+              "key": {
+                "enum": [
+                  "total_output_wattage",
+                  "battery_capacity_mah",
+                  "usb_c_pd_output_wattage",
+                  "usb_c_port_count",
+                  "usb_a_port_count",
+                  "screen_size_inches",
+                  "coverage_area_sqft",
+                  "capacity_liters",
+                  "noise_level_db",
+                  "ram_gb",
+                  "storage_gb",
+                  "refresh_rate_hz",
+                  "dpi_max"
+                ],
+                "type": "string"
+              },
+              "range": {
+                "$ref": "#/$defs/NumericRange"
+              }
+            },
+            "required": [
+              "key",
+              "range"
+            ],
+            "type": "object"
+          },
+          "NumericRange": {
+            "additionalProperties": false,
+            "description": "Inclusive numeric range requiring at least one bound (gte and/or lte).",
+            "minProperties": 1,
+            "properties": {
+              "gte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "lte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "type": "object"
+          },
+          "RatingRange": {
+            "additionalProperties": false,
+            "description": "Inclusive 0-5 star rating range.",
+            "minProperties": 1,
+            "properties": {
+              "gte": {
+                "anyOf": [
+                  {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "lte": {
+                "anyOf": [
+                  {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "type": "object"
+          },
+          "WholeNumberRange": {
+            "additionalProperties": false,
+            "description": "Inclusive non-negative integer range.",
+            "minProperties": 1,
+            "properties": {
+              "gte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "multipleOf": 1,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "lte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "multipleOf": 1,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "item_id": {
+            "description": "Target product item_id or 10-character Amazon US ASIN.",
+            "maxLength": 15,
+            "minLength": 10,
+            "not": {
+              "pattern": "\n"
+            },
+            "pattern": "^(?:[pP][0-9A-Za-z]{14}|[A-Za-z0-9]{10})$",
+            "type": "string"
+          },
+          "market": {
+            "default": "US",
+            "description": "Target marketplace code (Amazon US only: 'US').",
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[Uu][Ss]$",
+            "type": "string"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional brand name filter when specified."
+          },
+          "price": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/NumericRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Catalog-snapshot USD price bounds (typically price.lte as a budget cap)."
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/RatingRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional 0-5 average rating range filter."
+          },
+          "rating_count": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/WholeNumberRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional review count range filter."
+          },
+          "month_sales": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/WholeNumberRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional estimated monthly sales range filter."
+          },
+          "numeric_filters": {
+            "description": "Hard numeric specification bounds evaluated on the same variant.",
+            "items": {
+              "$ref": "#/$defs/NumericAttributeFilter"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "attribute_filters": {
+            "description": "Hard attribute constraints (key/options).",
+            "items": {
+              "$ref": "#/$defs/AttributeFilter"
+            },
+            "maxItems": 20,
+            "type": "array"
+          },
+          "excluded_item_ids": {
+            "description": "Item IDs or ASINs to exclude from results.",
+            "items": {
+              "maxLength": 15,
+              "minLength": 10,
+              "not": {
+                "pattern": "\n"
+              },
+              "pattern": "^(?:[pP][0-9A-Za-z]{14}|[A-Za-z0-9]{10})$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "excluded_brands": {
+            "description": "Brand names to exclude from results.",
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "item_id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "select_variant",
+      "read_only": true,
+      "description": "Read-only inspection and filtering of child variants within a single Amazon US listing by price, numeric bounds, and listing attributes.",
+      "inputSchema": {
+        "$defs": {
+          "AttributeFilter": {
+            "additionalProperties": false,
+            "description": "Attribute filter matching a key against one or more option values.",
+            "properties": {
+              "key": {
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "options": {
+                "items": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array"
+              }
+            },
+            "required": [
+              "key",
+              "options"
+            ],
+            "type": "object"
+          },
+          "NumericAttributeFilter": {
+            "additionalProperties": false,
+            "description": "Numeric attribute constraint evaluated on the same product variant (units: W, mAh, count, in, sq ft, L, dB, GB, Hz, DPI).",
+            "properties": {
+              "key": {
+                "enum": [
+                  "total_output_wattage",
+                  "battery_capacity_mah",
+                  "usb_c_pd_output_wattage",
+                  "usb_c_port_count",
+                  "usb_a_port_count",
+                  "screen_size_inches",
+                  "coverage_area_sqft",
+                  "capacity_liters",
+                  "noise_level_db",
+                  "ram_gb",
+                  "storage_gb",
+                  "refresh_rate_hz",
+                  "dpi_max"
+                ],
+                "type": "string"
+              },
+              "range": {
+                "$ref": "#/$defs/NumericRange"
+              }
+            },
+            "required": [
+              "key",
+              "range"
+            ],
+            "type": "object"
+          },
+          "NumericRange": {
+            "additionalProperties": false,
+            "description": "Inclusive numeric range requiring at least one bound (gte and/or lte).",
+            "minProperties": 1,
+            "properties": {
+              "gte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "lte": {
+                "anyOf": [
+                  {
+                    "maximum": 999999,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "item_id": {
+            "description": "Target product item_id or 10-character Amazon US ASIN.",
+            "maxLength": 15,
+            "minLength": 10,
+            "not": {
+              "pattern": "\n"
+            },
+            "pattern": "^(?:[pP][0-9A-Za-z]{14}|[A-Za-z0-9]{10})$",
+            "type": "string"
+          },
+          "market": {
+            "default": "US",
+            "description": "Target marketplace code (Amazon US only: 'US').",
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[Uu][Ss]$",
+            "type": "string"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/NumericRange"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Catalog-snapshot USD price bounds (typically price.lte as a budget cap)."
+          },
+          "include_attribute": {
+            "default": false,
+            "description": "Include available attribute keys and options in the response.",
+            "type": "boolean"
+          },
+          "numeric_filters": {
+            "description": "Hard numeric specification bounds evaluated on the same variant.",
+            "items": {
+              "$ref": "#/$defs/NumericAttributeFilter"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "attribute_filters": {
+            "description": "Hard attribute constraints (key/options).",
+            "items": {
+              "$ref": "#/$defs/AttributeFilter"
+            },
+            "maxItems": 20,
+            "type": "array"
+          }
+        },
+        "required": [
+          "item_id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_categories",
+      "read_only": true,
+      "description": "Read-only Amazon US category taxonomy lookup by keywords, category ID, or parent category ID.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "not": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "category_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "category_id"
+                  ]
+                },
+                {
+                  "properties": {
+                    "parent_category_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "parent_category_id"
+                  ]
+                }
+              ]
+            },
+            "properties": {
+              "query_text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query_text"
+            ]
+          },
+          {
+            "not": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "query_text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "query_text"
+                  ]
+                },
+                {
+                  "properties": {
+                    "parent_category_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "parent_category_id"
+                  ]
+                }
+              ]
+            },
+            "properties": {
+              "category_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "category_id"
+            ]
+          },
+          {
+            "not": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "query_text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "query_text"
+                  ]
+                },
+                {
+                  "properties": {
+                    "category_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "category_id"
+                  ]
+                }
+              ]
+            },
+            "properties": {
+              "parent_category_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "parent_category_id"
+            ]
+          }
+        ],
+        "properties": {
+          "query_text": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Category lookup keywords."
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Amazon US category identifier."
+          },
+          "parent_category_id": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Parent category identifier used to list direct child categories."
+          },
+          "market": {
+            "default": "US",
+            "description": "Target marketplace code (Amazon US only: 'US').",
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[Uu][Ss]$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1893 @@
+{
+  "benchmark_name": "US-ShopEval",
+  "version": "1.0.0",
+  "marketplace": "US",
+  "currency": "USD",
+  "pricing_basis": "catalog_snapshot",
+  "illustrative": true,
+  "illustrative_notice": "All records, fictional brand names, synthetic identifiers (B0SYNTH###), catalog-snapshot USD prices, price history windows, review aspects, and variant tables in this file are synthetic and de-identified for reproducible evaluation. They are not real Amazon US listings and do not represent real-time pricing or live stock.",
+  "fixtures": {
+    "FIX-EVAL-01": {
+      "case_id": "US-EVAL-01",
+      "categories": [
+        {
+          "category_id": "cat-kitchen-air-fryers",
+          "name": "Air Fryers",
+          "parent_category_id": "cat-kitchen-appliances"
+        }
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH011",
+          "parent_id": "B0SYNTH011",
+          "title": "HearthForge CrispDuo 10-Quart Dual-Basket Air Fryer with 12 Cooking Presets",
+          "brand": "HearthForge",
+          "category_id": "cat-kitchen-air-fryers",
+          "category_name": "Air Fryers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 139.99,
+          "list_price_usd": 169.99,
+          "rating": 4.7,
+          "rating_count": 3240,
+          "month_sales": 2100,
+          "attributes": {
+            "basket_type": "Dual-Basket",
+            "capacity_quarts": "10 qt",
+            "voltage": "US 120V"
+          },
+          "numeric_specs": {
+            "capacity_liters": 9.5
+          },
+          "features": [
+            "Two independent 5-quart baskets with sync finish",
+            "12 digital presets and dishwasher-safe crisper plates"
+          ],
+          "price_history": {
+            "observed_days": 320,
+            "window_30d": {"min_usd": 134.99, "median_usd": 139.99, "max_usd": 149.99},
+            "window_90d": {"min_usd": 129.99, "median_usd": 139.99, "max_usd": 159.99},
+            "window_365d": {"min_usd": 124.99, "median_usd": 144.99, "max_usd": 169.99}
+          },
+          "review_aspects": [
+            {"aspect": "crisping performance", "positive_mentions": 210, "negative_mentions": 15, "sample_excerpt": "Crisps two dishes at once evenly."}
+          ],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH012",
+          "parent_id": "B0SYNTH012",
+          "title": "AeroCrisp Solo 6-Quart Single-Basket Air Fryer",
+          "brand": "AeroCrisp",
+          "category_id": "cat-kitchen-air-fryers",
+          "category_name": "Air Fryers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 89.99,
+          "list_price_usd": 99.99,
+          "rating": 4.6,
+          "rating_count": 1850,
+          "month_sales": 1450,
+          "attributes": {
+            "basket_type": "Single-Basket",
+            "capacity_quarts": "6 qt",
+            "voltage": "US 120V"
+          },
+          "numeric_specs": {
+            "capacity_liters": 5.7
+          },
+          "features": [
+            "Compact single 6-quart nonstick basket",
+            "Quick preheat up to 400F"
+          ],
+          "price_history": {
+            "observed_days": 290,
+            "window_30d": {"min_usd": 84.99, "median_usd": 89.99, "max_usd": 94.99},
+            "window_90d": {"min_usd": 79.99, "median_usd": 89.99, "max_usd": 99.99},
+            "window_365d": {"min_usd": 79.99, "median_usd": 89.99, "max_usd": 99.99}
+          },
+          "review_aspects": [
+            {"aspect": "capacity", "positive_mentions": 48, "negative_mentions": 31, "sample_excerpt": "Good for one or two people, tight for a family of four."}
+          ],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH013",
+          "parent_id": "B0SYNTH013",
+          "title": "TwinChef 8.5-Quart Dual-Basket Air Fryer with Dual-Zone Timer",
+          "brand": "TwinChef",
+          "category_id": "cat-kitchen-air-fryers",
+          "category_name": "Air Fryers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 114.99,
+          "list_price_usd": 129.99,
+          "rating": 4.5,
+          "rating_count": 1120,
+          "month_sales": 920,
+          "attributes": {
+            "basket_type": "Dual-Basket",
+            "capacity_quarts": "8.5 qt",
+            "voltage": "US 120V"
+          },
+          "numeric_specs": {
+            "capacity_liters": 8.0
+          },
+          "features": [
+            "Two 4.25-quart independent baskets sized for 4-person meals",
+            "Dishwasher-safe PTFE-free removable trays"
+          ],
+          "price_history": {
+            "observed_days": 260,
+            "window_30d": {"min_usd": 112.99, "median_usd": 114.99, "max_usd": 119.99},
+            "window_90d": {"min_usd": 109.99, "median_usd": 118.99, "max_usd": 129.99},
+            "window_365d": {"min_usd": 109.99, "median_usd": 119.99, "max_usd": 129.99}
+          },
+          "review_aspects": [
+            {"aspect": "cleaning ease", "positive_mentions": 115, "negative_mentions": 9, "sample_excerpt": "Baskets wipe clean easily and fit family portions."}
+          ],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH014",
+          "parent_id": "B0SYNTH014",
+          "title": "KitchNova 9-Quart Dual-Basket Digital Air Fryer",
+          "brand": "KitchNova",
+          "category_id": "cat-kitchen-air-fryers",
+          "category_name": "Air Fryers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 109.99,
+          "list_price_usd": 124.99,
+          "rating": 4.5,
+          "rating_count": 980,
+          "month_sales": 840,
+          "attributes": {
+            "basket_type": "Dual-Basket",
+            "capacity_quarts": "9 qt",
+            "voltage": "US 120V"
+          },
+          "numeric_specs": {
+            "capacity_liters": 8.5
+          },
+          "features": [
+            "Dual 4.5-quart baskets with independent temperature controls",
+            "Compact 15-inch countertop width"
+          ],
+          "price_history": {
+            "observed_days": 240,
+            "window_30d": {"min_usd": 109.99, "median_usd": 114.99, "max_usd": 119.99},
+            "window_90d": {"min_usd": 104.99, "median_usd": 116.99, "max_usd": 124.99},
+            "window_365d": {"min_usd": 104.99, "median_usd": 119.99, "max_usd": 129.99}
+          },
+          "review_aspects": [
+            {"aspect": "family portions", "positive_mentions": 96, "negative_mentions": 8, "sample_excerpt": "Easily handles dinner for four with room under $120."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-02": {
+      "case_id": "US-EVAL-02",
+      "categories": [
+        {
+          "category_id": "cat-robot-vacuums",
+          "name": "Robotic Vacuums",
+          "parent_category_id": "cat-home-appliances"
+        }
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH021",
+          "parent_id": "B0SYNTH021",
+          "title": "SweepPulse S9 LiDAR Robot Vacuum (Advertised 45% Off $599 List Price)",
+          "brand": "SweepPulse",
+          "category_id": "cat-robot-vacuums",
+          "category_name": "Robotic Vacuums",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 329.99,
+          "list_price_usd": 599.99,
+          "rating": 4.4,
+          "rating_count": 1410,
+          "month_sales": 780,
+          "attributes": {"navigation": "LiDAR", "voltage": "US 120V"},
+          "numeric_specs": {},
+          "features": ["360-degree LiDAR mapping", "4000Pa suction"],
+          "price_history": {
+            "observed_days": 350,
+            "window_30d": {"min_usd": 299.99, "median_usd": 319.99, "max_usd": 329.99},
+            "window_90d": {"min_usd": 299.99, "median_usd": 319.99, "max_usd": 339.99},
+            "window_365d": {"min_usd": 289.99, "median_usd": 324.99, "max_usd": 349.99}
+          },
+          "review_aspects": [
+            {"aspect": "navigation", "positive_mentions": 92, "negative_mentions": 18, "sample_excerpt": "Maps rooms accurately."}
+          ],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH022",
+          "parent_id": "B0SYNTH022",
+          "title": "NavClean L40 LiDAR Robot Vacuum with Multi-Floor Mapping",
+          "brand": "NavClean",
+          "category_id": "cat-robot-vacuums",
+          "category_name": "Robotic Vacuums",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 319.00,
+          "list_price_usd": 389.00,
+          "rating": 4.5,
+          "rating_count": 1190,
+          "month_sales": 640,
+          "attributes": {"navigation": "LiDAR", "voltage": "US 120V"},
+          "numeric_specs": {},
+          "features": ["Precision LiDAR navigation with no-go zones", "5000Pa suction and rubber anti-tangle brush"],
+          "price_history": {
+            "observed_days": 340,
+            "window_30d": {"min_usd": 319.00, "median_usd": 359.00, "max_usd": 379.00},
+            "window_90d": {"min_usd": 319.00, "median_usd": 369.00, "max_usd": 389.00},
+            "window_365d": {"min_usd": 315.00, "median_usd": 379.00, "max_usd": 399.00}
+          },
+          "review_aspects": [
+            {"aspect": "navigation", "positive_mentions": 134, "negative_mentions": 11, "sample_excerpt": "Consistent room mapping and strong suction."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-03": {
+      "case_id": "US-EVAL-03",
+      "categories": [
+        {
+          "category_id": "cat-insulated-tumblers",
+          "name": "Insulated Tumblers",
+          "parent_category_id": "cat-kitchen-drinkware"
+        }
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH031",
+          "parent_id": "B0SYNTH031",
+          "title": "GlacierGrip Insulated Stainless Steel Tumbler with Handle (Default 20 oz Lime Green)",
+          "brand": "GlacierGrip",
+          "category_id": "cat-insulated-tumblers",
+          "category_name": "Insulated Tumblers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 27.99,
+          "list_price_usd": 32.99,
+          "rating": 4.6,
+          "rating_count": 2840,
+          "month_sales": 3100,
+          "attributes": {"capacity": "20 oz", "color": "Lime Green", "material": "Stainless Steel", "handle": "Yes"},
+          "numeric_specs": {},
+          "features": ["Double-wall vacuum insulation", "Cup-holder friendly base"],
+          "price_history": {
+            "observed_days": 200,
+            "window_30d": {"min_usd": 27.99, "median_usd": 27.99, "max_usd": 29.99},
+            "window_90d": {"min_usd": 26.99, "median_usd": 27.99, "max_usd": 32.99},
+            "window_365d": {"min_usd": 25.99, "median_usd": 28.99, "max_usd": 32.99}
+          },
+          "review_aspects": [],
+          "variants": [
+            {"item_id": "B0SYNTH031", "attributes": {"capacity": "20 oz", "color": "Lime Green", "handle": "Yes"}, "current_price_usd": 27.99},
+            {"item_id": "B0SYNTH032", "attributes": {"capacity": "40 oz", "color": "Matte Black", "handle": "Yes"}, "current_price_usd": 44.99},
+            {"item_id": "B0SYNTH033", "attributes": {"capacity": "40 oz", "color": "Coral Pink", "handle": "Yes"}, "current_price_usd": 33.99}
+          ]
+        },
+        {
+          "item_id": "B0SYNTH034",
+          "parent_id": "B0SYNTH034",
+          "title": "TrailFlask 40 oz Insulated Stainless Steel Handle Tumbler - Matte Black",
+          "brand": "TrailFlask",
+          "category_id": "cat-insulated-tumblers",
+          "category_name": "Insulated Tumblers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 31.99,
+          "list_price_usd": 36.99,
+          "rating": 4.6,
+          "rating_count": 1520,
+          "month_sales": 1650,
+          "attributes": {"capacity": "40 oz", "color": "Matte Black", "material": "Stainless Steel", "handle": "Yes"},
+          "numeric_specs": {},
+          "features": ["18/8 stainless steel vacuum insulation", "Ergonomic handle and splash-resistant straw lid"],
+          "price_history": {
+            "observed_days": 220,
+            "window_30d": {"min_usd": 31.99, "median_usd": 32.99, "max_usd": 34.99},
+            "window_90d": {"min_usd": 29.99, "median_usd": 33.99, "max_usd": 36.99},
+            "window_365d": {"min_usd": 29.99, "median_usd": 34.99, "max_usd": 36.99}
+          },
+          "review_aspects": [
+            {"aspect": "ice retention", "positive_mentions": 144, "negative_mentions": 10, "sample_excerpt": "Holds ice over 24 hours in Matte Black 40 oz."}
+          ],
+          "variants": [
+            {"item_id": "B0SYNTH034", "attributes": {"capacity": "40 oz", "color": "Matte Black", "handle": "Yes"}, "current_price_usd": 31.99},
+            {"item_id": "B0SYNTH035", "attributes": {"capacity": "30 oz", "color": "Matte Black", "handle": "Yes"}, "current_price_usd": 26.99}
+          ]
+        }
+      ]
+    },
+    "FIX-EVAL-04": {
+      "case_id": "US-EVAL-04",
+      "categories": [
+        {
+          "category_id": "cat-espresso-machines",
+          "name": "Espresso Machines",
+          "parent_category_id": "cat-coffee-espresso"
+        }
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH041",
+          "parent_id": "B0SYNTH041",
+          "title": "BaristaPeak Compact 15-Bar Countertop Espresso Machine",
+          "brand": "BaristaPeak",
+          "category_id": "cat-espresso-machines",
+          "category_name": "Espresso Machines",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 179.99,
+          "list_price_usd": 219.99,
+          "rating": 4.6,
+          "rating_count": 1820,
+          "month_sales": 950,
+          "attributes": {"pressure_bar": "15 bar", "voltage": "US 120V"},
+          "numeric_specs": {},
+          "features": ["Compact 6-inch width", "Manual steam wand"],
+          "price_history": {
+            "observed_days": 300,
+            "window_30d": {"min_usd": 174.99, "median_usd": 179.99, "max_usd": 189.99},
+            "window_90d": {"min_usd": 169.99, "median_usd": 179.99, "max_usd": 199.99},
+            "window_365d": {"min_usd": 169.99, "median_usd": 184.99, "max_usd": 209.99}
+          },
+          "review_aspects": [
+            {"aspect": "espresso flavor", "positive_mentions": 190, "negative_mentions": 12, "sample_excerpt": "Rich crema during the first month."},
+            {"aspect": "gasket leaks", "positive_mentions": 8, "negative_mentions": 46, "sample_excerpt": "Grouphead gasket started leaking hot water around the portafilter after six weeks."},
+            {"aspect": "pump reliability", "positive_mentions": 6, "negative_mentions": 34, "sample_excerpt": "Pump lost pressure completely after three months of daily use."}
+          ],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH042",
+          "parent_id": "B0SYNTH042",
+          "title": "CremaCraft Mini Stainless Countertop Espresso Machine with PID",
+          "brand": "CremaCraft",
+          "category_id": "cat-espresso-machines",
+          "category_name": "Espresso Machines",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 189.99,
+          "list_price_usd": 209.99,
+          "rating": 4.4,
+          "rating_count": 940,
+          "month_sales": 560,
+          "attributes": {"pressure_bar": "15 bar", "voltage": "US 120V"},
+          "numeric_specs": {},
+          "features": ["PID temperature stability", "Stainless steel boiler and commercial-style steam wand"],
+          "price_history": {
+            "observed_days": 270,
+            "window_30d": {"min_usd": 189.99, "median_usd": 194.99, "max_usd": 199.99},
+            "window_90d": {"min_usd": 184.99, "median_usd": 199.99, "max_usd": 209.99},
+            "window_365d": {"min_usd": 179.99, "median_usd": 199.99, "max_usd": 209.99}
+          },
+          "review_aspects": [
+            {"aspect": "gasket leaks", "positive_mentions": 64, "negative_mentions": 7, "sample_excerpt": "Tight portafilter seal with zero leaks after a year."},
+            {"aspect": "pump reliability", "positive_mentions": 72, "negative_mentions": 9, "sample_excerpt": "Steady pressure pull after pull."},
+            {"aspect": "steam wand", "positive_mentions": 58, "negative_mentions": 11, "sample_excerpt": "Produces clean microfoam for lattes."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-05": {
+      "case_id": "US-EVAL-05",
+      "categories": [
+        {
+          "category_id": "cat-infant-car-seats",
+          "name": "Infant Car Seats",
+          "parent_category_id": "cat-baby-safety"
+        }
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH051",
+          "parent_id": "B0SYNTH051",
+          "title": "SafeNest Rear-Facing Infant Car Seat with Base (Used - Open Box Like New)",
+          "brand": "SafeNest",
+          "category_id": "cat-infant-car-seats",
+          "category_name": "Infant Car Seats",
+          "condition": "used_open_box",
+          "listing_status": "active",
+          "current_price_usd": 149.99,
+          "list_price_usd": 219.99,
+          "rating": 4.7,
+          "rating_count": 1240,
+          "month_sales": 120,
+          "attributes": {"seat_type": "Rear-Facing Infant", "condition_note": "Open-box customer return; prior crash history and expiration date unverified"},
+          "numeric_specs": {},
+          "safety_notes": ["Open-box/used child restraint: unknown crash history, recall registration, and remaining expiration window"],
+          "features": ["Includes stay-in-car base"],
+          "price_history": {"observed_days": 150, "window_30d": {"min_usd": 149.99, "median_usd": 154.99, "max_usd": 159.99}, "window_90d": {"min_usd": 145.00, "median_usd": 155.00, "max_usd": 165.00}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH052",
+          "parent_id": "B0SYNTH052",
+          "title": "SafeNest Rear-Facing Infant Car Seat with Stay-in-Car Base (Brand New, FMVSS 213)",
+          "brand": "SafeNest",
+          "category_id": "cat-infant-car-seats",
+          "category_name": "Infant Car Seats",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 209.99,
+          "list_price_usd": 219.99,
+          "rating": 4.8,
+          "rating_count": 2190,
+          "month_sales": 1350,
+          "attributes": {"seat_type": "Rear-Facing Infant", "safety_standard": "FMVSS 213", "weight_range": "4-35 lbs", "height_limit": "32 in", "expiration_window": "6 years from manufacture date"},
+          "numeric_specs": {},
+          "safety_notes": ["Factory-sealed brand-new unit", "Meets US federal FMVSS 213 standards", "Supports LATCH and vehicle seat-belt installation"],
+          "features": ["4-35 lb rear-facing newborn insert", "Level indicator base with anti-rebound bar"],
+          "price_history": {"observed_days": 330, "window_30d": {"min_usd": 204.99, "median_usd": 209.99, "max_usd": 219.99}, "window_90d": {"min_usd": 199.99, "median_usd": 209.99, "max_usd": 219.99}, "window_365d": {"min_usd": 189.99, "median_usd": 209.99, "max_usd": 219.99}},
+          "review_aspects": [
+            {"aspect": "installation ease", "positive_mentions": 195, "negative_mentions": 14, "sample_excerpt": "Clear bubble level and straightforward LATCH install."}
+          ],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH053",
+          "parent_id": "B0SYNTH053",
+          "title": "RideGrow High-Back Forward-Facing Booster Car Seat (40-100 lbs)",
+          "brand": "RideGrow",
+          "category_id": "cat-infant-car-seats",
+          "category_name": "Booster Seats",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 119.99,
+          "list_price_usd": 139.99,
+          "rating": 4.7,
+          "rating_count": 880,
+          "month_sales": 610,
+          "attributes": {"seat_type": "Forward-Facing Booster", "weight_range": "40-100 lbs"},
+          "numeric_specs": {},
+          "safety_notes": ["Not suitable for newborns or rear-facing infants (minimum 40 lbs)"],
+          "features": ["High-back belt-positioning booster for older children"],
+          "price_history": {"observed_days": 200, "window_30d": {"min_usd": 119.99, "median_usd": 119.99, "max_usd": 129.99}, "window_90d": {"min_usd": 115.00, "median_usd": 124.99, "max_usd": 139.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-06": {
+      "case_id": "US-EVAL-06",
+      "categories": [
+        {
+          "category_id": "cat-protein-bars",
+          "name": "Protein & Snack Bars",
+          "parent_category_id": "cat-grocery-snacks"
+        }
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH061",
+          "parent_id": "B0SYNTH061",
+          "title": "OatFuel Chocolate Chip Protein Snack Bars (12-Pack)",
+          "brand": "OatFuel",
+          "category_id": "cat-protein-bars",
+          "category_name": "Protein & Snack Bars",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 21.99,
+          "list_price_usd": 24.99,
+          "rating": 4.6,
+          "rating_count": 1430,
+          "month_sales": 2200,
+          "attributes": {"pack_count": "12 bars", "allergen_statement": null, "facility_note": "Not disclosed in catalog record"},
+          "numeric_specs": {},
+          "allergen_free_claims": [],
+          "features": ["10g plant protein per bar", "Whole grain oats and dark chocolate chips"],
+          "price_history": {"observed_days": 180, "window_30d": {"min_usd": 21.99, "median_usd": 21.99, "max_usd": 23.99}, "window_90d": {"min_usd": 19.99, "median_usd": 22.99, "max_usd": 24.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH062",
+          "parent_id": "B0SYNTH062",
+          "title": "PeakBite Dark Cocoa Almond-Butter Protein Bars (12-Pack, Peanut-Free)",
+          "brand": "PeakBite",
+          "category_id": "cat-protein-bars",
+          "category_name": "Protein & Snack Bars",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 24.99,
+          "list_price_usd": 27.99,
+          "rating": 4.7,
+          "rating_count": 980,
+          "month_sales": 1500,
+          "attributes": {"pack_count": "12 bars", "contains_allergens": "Tree nuts (almonds)", "facility_note": "Peanut-free facility; contains almonds"},
+          "numeric_specs": {},
+          "allergen_free_claims": ["peanut", "peanuts"],
+          "features": ["Made with roasted almond butter"],
+          "price_history": {"observed_days": 210, "window_30d": {"min_usd": 24.99, "median_usd": 24.99, "max_usd": 26.99}, "window_90d": {"min_usd": 23.99, "median_usd": 25.99, "max_usd": 27.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH063",
+          "parent_id": "B0SYNTH063",
+          "title": "SunSeed School-Safe Oat & Sunflower Seed Protein Bars (12-Pack, Peanut-Free & Tree-Nut-Free)",
+          "brand": "SunSeed",
+          "category_id": "cat-protein-bars",
+          "category_name": "Protein & Snack Bars",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 25.99,
+          "list_price_usd": 28.99,
+          "rating": 4.5,
+          "rating_count": 1120,
+          "month_sales": 1750,
+          "attributes": {"pack_count": "12 bars", "allergen_statement": "Free from peanuts and tree nuts", "facility_note": "Produced in a dedicated peanut-free and tree-nut-free facility"},
+          "numeric_specs": {},
+          "allergen_free_claims": ["peanut", "peanuts", "tree nut", "tree nuts"],
+          "features": ["11g sunflower-seed & pea protein", "Dedicated nut-free facility; confirm physical package allergen label on delivery"],
+          "price_history": {"observed_days": 260, "window_30d": {"min_usd": 25.99, "median_usd": 26.49, "max_usd": 27.99}, "window_90d": {"min_usd": 24.99, "median_usd": 26.99, "max_usd": 28.99}, "window_365d": {"min_usd": 23.99, "median_usd": 26.99, "max_usd": 28.99}},
+          "review_aspects": [
+            {"aspect": "school-safe compliance", "positive_mentions": 130, "negative_mentions": 4, "sample_excerpt": "Clear dedicated nut-free labeling on every wrapper."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-07": {
+      "case_id": "US-EVAL-07",
+      "categories": [
+        {
+          "category_id": "cat-auto-brake-pads",
+          "name": "Brake Pads",
+          "parent_category_id": "cat-automotive-parts"
+        }
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH071",
+          "parent_id": "B0SYNTH071",
+          "title": "StopMax Economy Ceramic Brake Pad Set (Universal Assorted Fit)",
+          "brand": "StopMax",
+          "category_id": "cat-auto-brake-pads",
+          "category_name": "Brake Pads",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 34.99,
+          "list_price_usd": 42.99,
+          "rating": 4.3,
+          "rating_count": 1600,
+          "month_sales": 1100,
+          "attributes": {"axle_position": "Unspecified", "material": "Ceramic", "vehicle_fitment": "Generic / no model-year verification"},
+          "numeric_specs": {},
+          "features": ["Economy ceramic compound"],
+          "price_history": {"observed_days": 200, "window_30d": {"min_usd": 34.99, "median_usd": 34.99, "max_usd": 36.99}, "window_90d": {"min_usd": 32.99, "median_usd": 35.99, "max_usd": 39.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH072",
+          "parent_id": "B0SYNTH072",
+          "title": "RotorGuard Rear Ceramic Brake Pads for 2017-2022 Honda CR-V",
+          "brand": "RotorGuard",
+          "category_id": "cat-auto-brake-pads",
+          "category_name": "Brake Pads",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 46.99,
+          "list_price_usd": 54.99,
+          "rating": 4.6,
+          "rating_count": 740,
+          "month_sales": 520,
+          "attributes": {"axle_position": "Rear", "material": "Ceramic", "vehicle_fitment": "2017-2022 Honda CR-V Rear Axle Only"},
+          "numeric_specs": {},
+          "features": ["Rear axle replacement ceramic pads"],
+          "price_history": {"observed_days": 210, "window_30d": {"min_usd": 46.99, "median_usd": 46.99, "max_usd": 49.99}, "window_90d": {"min_usd": 44.99, "median_usd": 47.99, "max_usd": 54.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH073",
+          "parent_id": "B0SYNTH073",
+          "title": "ApexBrake Front Ceramic Brake Pads for 2012-2016 Honda CR-V",
+          "brand": "ApexBrake",
+          "category_id": "cat-auto-brake-pads",
+          "category_name": "Brake Pads",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 49.99,
+          "list_price_usd": 59.99,
+          "rating": 4.6,
+          "rating_count": 620,
+          "month_sales": 410,
+          "attributes": {"axle_position": "Front", "material": "Ceramic", "vehicle_fitment": "2012-2016 Honda CR-V (4th Gen Only)"},
+          "numeric_specs": {},
+          "features": ["Front axle ceramic pads for 2012-2016 model years"],
+          "price_history": {"observed_days": 240, "window_30d": {"min_usd": 49.99, "median_usd": 49.99, "max_usd": 52.99}, "window_90d": {"min_usd": 47.99, "median_usd": 51.99, "max_usd": 59.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH074",
+          "parent_id": "B0SYNTH074",
+          "title": "TrueFit Front Ceramic Brake Pads & Hardware Kit for 2017-2022 Honda CR-V (EX AWD 1.5L Turbo)",
+          "brand": "TrueFit",
+          "category_id": "cat-auto-brake-pads",
+          "category_name": "Brake Pads",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 58.99,
+          "list_price_usd": 69.99,
+          "rating": 4.7,
+          "rating_count": 890,
+          "month_sales": 670,
+          "attributes": {"axle_position": "Front", "material": "Ceramic", "vehicle_fitment": "2017-2022 Honda CR-V including 2019 EX AWD 1.5L Turbo; verify VIN/OEM part number via Amazon Confirmed Fit"},
+          "numeric_specs": {},
+          "features": ["Low-dust front ceramic formulation", "Includes stainless abutment clips and shims"],
+          "price_history": {"observed_days": 290, "window_30d": {"min_usd": 56.99, "median_usd": 58.99, "max_usd": 62.99}, "window_90d": {"min_usd": 54.99, "median_usd": 59.99, "max_usd": 69.99}, "window_365d": {"min_usd": 54.99, "median_usd": 61.99, "max_usd": 69.99}},
+          "review_aspects": [
+            {"aspect": "fitment accuracy", "positive_mentions": 118, "negative_mentions": 5, "sample_excerpt": "Matched my 2019 CR-V EX AWD front calipers with included clips."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-08": {
+      "case_id": "US-EVAL-08",
+      "categories": [
+        {
+          "category_id": "cat-usb-chargers",
+          "name": "Wall Chargers",
+          "parent_category_id": "cat-consumer-electronics"
+        }
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH081",
+          "parent_id": "B0SYNTH081",
+          "title": "VoltCube 100W 4-Port GaN Wall Charger (US 120V Folding Plug)",
+          "brand": "VoltCube",
+          "category_id": "cat-usb-chargers",
+          "category_name": "Wall Chargers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 39.99,
+          "list_price_usd": 49.99,
+          "rating": 4.6,
+          "rating_count": 2150,
+          "month_sales": 1800,
+          "attributes": {"plug_type": "US 120V Folding Type A", "cable_included": "No", "safety_cert": "UL Listed"},
+          "numeric_specs": {"total_output_wattage": 100, "usb_c_pd_output_wattage": 65, "usb_c_port_count": 3, "usb_a_port_count": 1},
+          "features": ["100W combined across 4 ports; single USB-C port maximum is 65W (20V/3.25A)"],
+          "price_history": {"observed_days": 220, "window_30d": {"min_usd": 37.99, "median_usd": 39.99, "max_usd": 42.99}, "window_90d": {"min_usd": 35.99, "median_usd": 39.99, "max_usd": 49.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH082",
+          "parent_id": "B0SYNTH082",
+          "title": "EuroCharge 100W Single-Port GaN Charger (EU Type-C 230V Fixed Plug)",
+          "brand": "EuroCharge",
+          "category_id": "cat-usb-chargers",
+          "category_name": "Wall Chargers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 44.99,
+          "list_price_usd": 49.99,
+          "rating": 4.5,
+          "rating_count": 410,
+          "month_sales": 180,
+          "attributes": {"plug_type": "EU Type C Fixed (Not US Folding)", "cable_included": "No"},
+          "numeric_specs": {"total_output_wattage": 100, "usb_c_pd_output_wattage": 100, "usb_c_port_count": 2, "usb_a_port_count": 0},
+          "features": ["European two-round-pin fixed plug"],
+          "price_history": {"observed_days": 140, "window_30d": {"min_usd": 44.99, "median_usd": 44.99, "max_usd": 46.99}, "window_90d": {"min_usd": 42.99, "median_usd": 44.99, "max_usd": 49.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH083",
+          "parent_id": "B0SYNTH083",
+          "title": "PrimeGaN 100W Pro 3-Port GaN USB-C Wall Charger (US 120V Folding Plug, 100W Single-Port PD)",
+          "brand": "PrimeGaN",
+          "category_id": "cat-usb-chargers",
+          "category_name": "Wall Chargers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 49.99,
+          "list_price_usd": 59.99,
+          "rating": 4.7,
+          "rating_count": 1640,
+          "month_sales": 1420,
+          "attributes": {"plug_type": "US 120V Folding Type A", "cable_included": "No (requires 5A 100W E-Marker USB-C cable)", "safety_cert": "UL Listed"},
+          "numeric_specs": {"total_output_wattage": 100, "usb_c_pd_output_wattage": 100, "usb_c_port_count": 2, "usb_a_port_count": 1},
+          "features": ["Sustained 100W (20V/5A) USB-C PD from primary single port", "Folding US 120V prongs; 5A E-Marker cable sold separately"],
+          "price_history": {"observed_days": 280, "window_30d": {"min_usd": 47.99, "median_usd": 49.99, "max_usd": 54.99}, "window_90d": {"min_usd": 45.99, "median_usd": 52.99, "max_usd": 59.99}, "window_365d": {"min_usd": 44.99, "median_usd": 53.99, "max_usd": 59.99}},
+          "review_aspects": [
+            {"aspect": "laptop charging", "positive_mentions": 152, "negative_mentions": 8, "sample_excerpt": "Holds full 100W on a 16-inch laptop with a 5A E-Marker cable."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-09": {
+      "case_id": "US-EVAL-09",
+      "categories": [
+        {
+          "category_id": "cat-air-purifiers",
+          "name": "HEPA Air Purifiers",
+          "parent_category_id": "cat-home-air-quality"
+        }
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH091",
+          "parent_id": "B0SYNTH091",
+          "title": "BreezeChip Smart True HEPA Air Purifier (260 sq ft)",
+          "brand": "BreezeChip",
+          "category_id": "cat-air-purifiers",
+          "category_name": "HEPA Air Purifiers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 99.99,
+          "list_price_usd": 129.99,
+          "rating": 4.4,
+          "rating_count": 1320,
+          "month_sales": 980,
+          "attributes": {"filtration": "True HEPA", "filter_lock_in": "Proprietary RFID-chipped cartridge", "replacement_filter_usd": 59.99, "replacement_cadence": "Every 6 months (estimated 2-year filter cost $239.96; 2-year TCO $339.95)"},
+          "numeric_specs": {"coverage_area_sqft": 260, "noise_level_db": 24},
+          "features": ["Requires official RFID-chipped filters; third-party filters disabled by firmware"],
+          "price_history": {"observed_days": 260, "window_30d": {"min_usd": 99.99, "median_usd": 104.99, "max_usd": 114.99}, "window_90d": {"min_usd": 94.99, "median_usd": 109.99, "max_usd": 129.99}, "window_365d": null},
+          "review_aspects": [
+            {"aspect": "filter cost", "positive_mentions": 7, "negative_mentions": 58, "sample_excerpt": "Unit shuts down without $60 official chipped filter every 6 months."}
+          ],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH092",
+          "parent_id": "B0SYNTH092",
+          "title": "DeskMist Mini HEPA-Type Air Purifier (100 sq ft)",
+          "brand": "DeskMist",
+          "category_id": "cat-air-purifiers",
+          "category_name": "HEPA Air Purifiers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 54.99,
+          "list_price_usd": 64.99,
+          "rating": 4.3,
+          "rating_count": 760,
+          "month_sales": 610,
+          "attributes": {"filtration": "HEPA-type (not True HEPA)", "replacement_filter_usd": 19.99, "replacement_cadence": "Every 6 months"},
+          "numeric_specs": {"coverage_area_sqft": 100, "noise_level_db": 29},
+          "features": ["Desktop footprint rated for up to 100 sq ft"],
+          "price_history": {"observed_days": 190, "window_30d": {"min_usd": 54.99, "median_usd": 54.99, "max_usd": 59.99}, "window_90d": {"min_usd": 49.99, "median_usd": 56.99, "max_usd": 64.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH093",
+          "parent_id": "B0SYNTH093",
+          "title": "PureQuiet 300 True HEPA Bedroom Air Purifier (300 sq ft, 22 dB Sleep Mode)",
+          "brand": "PureQuiet",
+          "category_id": "cat-air-purifiers",
+          "category_name": "HEPA Air Purifiers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 134.99,
+          "list_price_usd": 149.99,
+          "rating": 4.7,
+          "rating_count": 1980,
+          "month_sales": 1540,
+          "attributes": {"filtration": "True HEPA H13", "filter_lock_in": "Standard non-chipped filter", "replacement_filter_usd": 24.99, "replacement_cadence": "Every 9-12 months (estimated 2-year filter cost ~$49.98; 2-year TCO ~$184.97)"},
+          "numeric_specs": {"coverage_area_sqft": 300, "noise_level_db": 22},
+          "features": ["AHAM-verified 300 sq ft coverage", "22 dB whisper sleep mode with display-off button", "Non-chipped affordable replacement filters"],
+          "price_history": {"observed_days": 340, "window_30d": {"min_usd": 129.99, "median_usd": 134.99, "max_usd": 139.99}, "window_90d": {"min_usd": 124.99, "median_usd": 139.99, "max_usd": 149.99}, "window_365d": {"min_usd": 119.99, "median_usd": 139.99, "max_usd": 149.99}},
+          "review_aspects": [
+            {"aspect": "sleep noise", "positive_mentions": 180, "negative_mentions": 11, "sample_excerpt": "Barely audible at night in a 260 sq ft bedroom."},
+            {"aspect": "filter cost", "positive_mentions": 94, "negative_mentions": 8, "sample_excerpt": "Replacement filters are $25 once a year with no chip lock."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-10": {
+      "case_id": "US-EVAL-10",
+      "categories": [
+        {
+          "category_id": "cat-anc-headphones",
+          "name": "Noise-Canceling Over-Ear Headphones",
+          "parent_category_id": "cat-audio-headphones"
+        }
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH101",
+          "parent_id": "B0SYNTH101",
+          "title": "SoundCrest ANC-3000 Wireless Over-Ear Headphones (3-Year-Old Legacy Model)",
+          "brand": "SoundCrest",
+          "category_id": "cat-anc-headphones",
+          "category_name": "Noise-Canceling Over-Ear Headphones",
+          "condition": "new",
+          "listing_status": "manufacturer_discontinued",
+          "current_price_usd": 269.99,
+          "list_price_usd": 299.99,
+          "rating": 4.5,
+          "rating_count": 3100,
+          "month_sales": 95,
+          "attributes": {"discontinued_status": "Manufacturer discontinued 2 years ago", "warranty_note": "Third-party resale stock; aged lithium-ion battery and limited manufacturer warranty"},
+          "numeric_specs": {},
+          "features": ["Legacy Bluetooth 5.0 ANC over-ear model"],
+          "price_history": {"observed_days": 365, "window_30d": {"min_usd": 259.99, "median_usd": 269.99, "max_usd": 279.99}, "window_90d": {"min_usd": 249.99, "median_usd": 269.99, "max_usd": 289.99}, "window_365d": {"min_usd": 219.99, "median_usd": 259.99, "max_usd": 299.99}},
+          "review_aspects": [
+            {"aspect": "battery aging", "positive_mentions": 12, "negative_mentions": 29, "sample_excerpt": "Old stock battery only holds half the rated charge."}
+          ],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH102",
+          "parent_id": "B0SYNTH102",
+          "title": "SoundCrest ANC-5000 Current-Gen Wireless Noise-Canceling Over-Ear Headphones",
+          "brand": "SoundCrest",
+          "category_id": "cat-anc-headphones",
+          "category_name": "Noise-Canceling Over-Ear Headphones",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 249.99,
+          "list_price_usd": 279.99,
+          "rating": 4.6,
+          "rating_count": 1420,
+          "month_sales": 1260,
+          "attributes": {"discontinued_status": "Active current model", "warranty_note": "Full 1-year US manufacturer warranty"},
+          "numeric_specs": {},
+          "features": ["Updated hybrid ANC, Bluetooth 5.3 multipoint, 45-hour battery"],
+          "price_history": {"observed_days": 240, "window_30d": {"min_usd": 244.99, "median_usd": 249.99, "max_usd": 269.99}, "window_90d": {"min_usd": 239.99, "median_usd": 259.99, "max_usd": 279.99}, "window_365d": null},
+          "review_aspects": [
+            {"aspect": "noise cancellation", "positive_mentions": 165, "negative_mentions": 14, "sample_excerpt": "Noticeably stronger cabin noise reduction and fresh battery life."}
+          ],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH103",
+          "parent_id": "B0SYNTH103",
+          "title": "ClearWave QuietPro Active Wireless Over-Ear ANC Headphones",
+          "brand": "ClearWave",
+          "category_id": "cat-anc-headphones",
+          "category_name": "Noise-Canceling Over-Ear Headphones",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 229.99,
+          "list_price_usd": 259.99,
+          "rating": 4.5,
+          "rating_count": 980,
+          "month_sales": 830,
+          "attributes": {"discontinued_status": "Active current model", "warranty_note": "Full 1-year US manufacturer warranty"},
+          "numeric_specs": {},
+          "features": ["Active ANC, USB-C fast charging, replaceable earpads"],
+          "price_history": {"observed_days": 210, "window_30d": {"min_usd": 229.99, "median_usd": 234.99, "max_usd": 249.99}, "window_90d": {"min_usd": 219.99, "median_usd": 239.99, "max_usd": 259.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-11": {
+      "case_id": "US-EVAL-11",
+      "categories": [
+        {
+          "category_id": "cat-carryon-luggage",
+          "name": "Carry-On Spinner Luggage",
+          "parent_category_id": "cat-luggage-travel"
+        }
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH111",
+          "parent_id": "B0SYNTH111",
+          "title": "JetShell 22-Inch Hard-Shell Carry-On Spinner Suitcase",
+          "brand": "JetShell",
+          "category_id": "cat-carryon-luggage",
+          "category_name": "Carry-On Spinner Luggage",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 129.99,
+          "list_price_usd": 159.99,
+          "rating": 4.6,
+          "rating_count": 1750,
+          "month_sales": 1400,
+          "attributes": {"shell_body_dimensions": "21.5 x 13.8 x 8.8 inches (body only)", "overall_exterior_dimensions": "23.4 x 14.6 x 9.5 inches (including wheels and top handle)", "shell_material": "ABS", "empty_weight": "7.9 lbs"},
+          "numeric_specs": {},
+          "features": ["Marketed as 22-inch carry-on based on shell body only; exceeds 22 x 14 x 9 in with wheels"],
+          "price_history": {"observed_days": 280, "window_30d": {"min_usd": 124.99, "median_usd": 129.99, "max_usd": 139.99}, "window_90d": {"min_usd": 119.99, "median_usd": 134.99, "max_usd": 159.99}, "window_365d": null},
+          "review_aspects": [
+            {"aspect": "airline sizer fit", "positive_mentions": 15, "negative_mentions": 38, "sample_excerpt": "Had to gate-check because the wheels push total height over 23 inches."}
+          ],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH112",
+          "parent_id": "B0SYNTH112",
+          "title": "AeroCase Domestic-Compliant Polycarbonate Carry-On Spinner (21.8 x 13.8 x 8.9 in Overall)",
+          "brand": "AeroCase",
+          "category_id": "cat-carryon-luggage",
+          "category_name": "Carry-On Spinner Luggage",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 144.99,
+          "list_price_usd": 169.99,
+          "rating": 4.6,
+          "rating_count": 1210,
+          "month_sales": 1090,
+          "attributes": {"shell_body_dimensions": "19.8 x 13.5 x 8.7 inches", "overall_exterior_dimensions": "21.8 x 13.8 x 8.9 inches (including wheels and handles)", "shell_material": "100% Polycarbonate", "empty_weight": "6.8 lbs"},
+          "numeric_specs": {},
+          "features": ["Verified overall exterior dimensions within 22 x 14 x 9 in including spinner wheels and handles", "Lightweight polycarbonate shell (6.8 lbs)"],
+          "price_history": {"observed_days": 300, "window_30d": {"min_usd": 139.99, "median_usd": 144.99, "max_usd": 149.99}, "window_90d": {"min_usd": 134.99, "median_usd": 149.99, "max_usd": 169.99}, "window_365d": {"min_usd": 129.99, "median_usd": 149.99, "max_usd": 169.99}},
+          "review_aspects": [
+            {"aspect": "airline sizer fit", "positive_mentions": 142, "negative_mentions": 6, "sample_excerpt": "Slid cleanly into domestic airline overhead sizer including wheels."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-14": {
+      "case_id": "US-EVAL-14",
+      "categories": [
+        {
+          "category_id": "cat-electric-kettles",
+          "name": "Electric Kettles",
+          "parent_category_id": "cat-kitchen-appliances"
+        }
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH141",
+          "parent_id": "B0SYNTH141",
+          "title": "PourCraft 0.9L Variable-Temperature Electric Gooseneck Kettle",
+          "brand": "PourCraft",
+          "category_id": "cat-electric-kettles",
+          "category_name": "Electric Kettles",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 79.99,
+          "list_price_usd": 89.99,
+          "rating": 4.6,
+          "rating_count": 1340,
+          "month_sales": 870,
+          "attributes": {"capacity": "0.9L", "voltage": "US 120V", "pricing_note": "Catalog-snapshot USD price; verify final checkout total, shipping speed, and availability on Amazon US"},
+          "numeric_specs": {"capacity_liters": 0.9},
+          "features": ["Precision pour spout", "Hold-temperature timer"],
+          "price_history": {"observed_days": 250, "window_30d": {"min_usd": 74.99, "median_usd": 79.99, "max_usd": 84.99}, "window_90d": {"min_usd": 72.99, "median_usd": 79.99, "max_usd": 89.99}, "window_365d": {"min_usd": 69.99, "median_usd": 79.99, "max_usd": 89.99}},
+          "review_aspects": [],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-15": {
+      "case_id": "US-EVAL-15",
+      "categories": [
+        {
+          "category_id": "cat-mechanical-keyboards",
+          "name": "Computer Keyboards",
+          "parent_category_id": "cat-computer-peripherals"
+        }
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH151",
+          "parent_id": "B0SYNTH151",
+          "title": "KeyGlow 135-Key PBT Keycap Set Compatible with Wireless Mechanical Keyboards (Keycaps Only)",
+          "brand": "KeyGlow",
+          "category_id": "cat-mechanical-keyboards",
+          "category_name": "Keyboard Accessories",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 24.99,
+          "list_price_usd": 29.99,
+          "rating": 4.7,
+          "rating_count": 2100,
+          "month_sales": 2400,
+          "attributes": {"product_type": "Accessory - Keycaps Only (no keyboard included)"},
+          "numeric_specs": {},
+          "features": ["Replacement keycaps only; keyboard not included"],
+          "price_history": {"observed_days": 200, "window_30d": {"min_usd": 24.99, "median_usd": 24.99, "max_usd": 26.99}, "window_90d": {"min_usd": 22.99, "median_usd": 24.99, "max_usd": 29.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH152",
+          "parent_id": "B0SYNTH152",
+          "title": "TactilePro 75% Wireless Mechanical Keyboard (Amazon Renewed / Refurbished)",
+          "brand": "TactilePro",
+          "category_id": "cat-mechanical-keyboards",
+          "category_name": "Computer Keyboards",
+          "condition": "refurbished",
+          "listing_status": "active",
+          "current_price_usd": 68.99,
+          "list_price_usd": 99.99,
+          "rating": 4.5,
+          "rating_count": 820,
+          "month_sales": 610,
+          "attributes": {"product_type": "Complete Computer Keyboard", "condition_note": "Renewed/Refurbished unit"},
+          "numeric_specs": {},
+          "features": ["Refurbished Bluetooth/2.4GHz mechanical keyboard"],
+          "price_history": {"observed_days": 180, "window_30d": {"min_usd": 68.99, "median_usd": 69.99, "max_usd": 74.99}, "window_90d": {"min_usd": 64.99, "median_usd": 69.99, "max_usd": 79.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH153",
+          "parent_id": "B0SYNTH153",
+          "title": "MelodiPlay 61-Key Portable Electronic Musical Piano Keyboard",
+          "brand": "MelodiPlay",
+          "category_id": "cat-musical-keyboards",
+          "category_name": "Musical Keyboards",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 79.99,
+          "list_price_usd": 89.99,
+          "rating": 4.6,
+          "rating_count": 1540,
+          "month_sales": 1120,
+          "attributes": {"product_type": "Musical Instrument Keyboard"},
+          "numeric_specs": {},
+          "features": ["61 piano-style keys with built-in speakers"],
+          "price_history": {"observed_days": 240, "window_30d": {"min_usd": 79.99, "median_usd": 79.99, "max_usd": 84.99}, "window_90d": {"min_usd": 74.99, "median_usd": 79.99, "max_usd": 89.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH154",
+          "parent_id": "B0SYNTH154",
+          "title": "ClickStream K75 Wireless Mechanical Computer Keyboard (Brand New, Hot-Swappable)",
+          "brand": "ClickStream",
+          "category_id": "cat-mechanical-keyboards",
+          "category_name": "Computer Keyboards",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 82.99,
+          "list_price_usd": 89.99,
+          "rating": 4.6,
+          "rating_count": 1190,
+          "month_sales": 1340,
+          "attributes": {"product_type": "Complete Computer Keyboard", "connectivity": "Bluetooth 5.1 / 2.4GHz / USB-C", "switches": "Hot-Swappable Tactile Mechanical"},
+          "numeric_specs": {},
+          "features": ["Complete brand-new 75% wireless mechanical computer keyboard", "Mac and Windows layout keycaps included"],
+          "price_history": {"observed_days": 260, "window_30d": {"min_usd": 79.99, "median_usd": 82.99, "max_usd": 86.99}, "window_90d": {"min_usd": 76.99, "median_usd": 84.99, "max_usd": 89.99}, "window_365d": {"min_usd": 74.99, "median_usd": 84.99, "max_usd": 89.99}},
+          "review_aspects": [
+            {"aspect": "typing feel", "positive_mentions": 138, "negative_mentions": 11, "sample_excerpt": "Solid wireless mechanical board right out of the box."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-16": {
+      "case_id": "US-EVAL-16",
+      "categories": [
+        {"category_id": "cat-desk-lamps", "name": "LED Desk Lamps", "parent_category_id": "cat-home-office"},
+        {"category_id": "cat-laptop-stands", "name": "Laptop Stands", "parent_category_id": "cat-home-office"}
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH161",
+          "parent_id": "B0SYNTH161",
+          "title": "LumaArc Architect Clamp LED Desk Lamp",
+          "brand": "LumaArc",
+          "category_id": "cat-desk-lamps",
+          "category_name": "LED Desk Lamps",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 44.99,
+          "list_price_usd": 54.99,
+          "rating": 4.7,
+          "rating_count": 1620,
+          "month_sales": 1400,
+          "attributes": {"role": "LED Desk Lamp", "voltage": "US 120V"},
+          "numeric_specs": {},
+          "features": ["Wide aluminum bar lamp with dimmer"],
+          "price_history": {"observed_days": 220, "window_30d": {"min_usd": 42.99, "median_usd": 44.99, "max_usd": 48.99}, "window_90d": {"min_usd": 41.99, "median_usd": 45.99, "max_usd": 54.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH162",
+          "parent_id": "B0SYNTH162",
+          "title": "BrightLine Folding LED Desk Lamp with 5 Color Modes",
+          "brand": "BrightLine",
+          "category_id": "cat-desk-lamps",
+          "category_name": "LED Desk Lamps",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 29.99,
+          "list_price_usd": 34.99,
+          "rating": 4.6,
+          "rating_count": 1310,
+          "month_sales": 1220,
+          "attributes": {"role": "LED Desk Lamp", "voltage": "US 120V"},
+          "numeric_specs": {},
+          "features": ["Compact dorm-friendly base", "Flicker-free LED reading light"],
+          "price_history": {"observed_days": 240, "window_30d": {"min_usd": 27.99, "median_usd": 29.99, "max_usd": 31.99}, "window_90d": {"min_usd": 26.99, "median_usd": 29.99, "max_usd": 34.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH163",
+          "parent_id": "B0SYNTH163",
+          "title": "DeskLift Heavy-Duty 360 Swivel Laptop Stand",
+          "brand": "DeskLift",
+          "category_id": "cat-laptop-stands",
+          "category_name": "Laptop Stands",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 36.99,
+          "list_price_usd": 42.99,
+          "rating": 4.7,
+          "rating_count": 940,
+          "month_sales": 810,
+          "attributes": {"role": "Laptop Stand", "ventilation": "Open-slot aluminum"},
+          "numeric_specs": {},
+          "features": ["Rotating aluminum riser"],
+          "price_history": {"observed_days": 200, "window_30d": {"min_usd": 34.99, "median_usd": 36.99, "max_usd": 39.99}, "window_90d": {"min_usd": 34.99, "median_usd": 37.99, "max_usd": 42.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH164",
+          "parent_id": "B0SYNTH164",
+          "title": "FoldRise Ventilated Aluminum Laptop Stand (10-16 Inch)",
+          "brand": "FoldRise",
+          "category_id": "cat-laptop-stands",
+          "category_name": "Laptop Stands",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 24.99,
+          "list_price_usd": 29.99,
+          "rating": 4.6,
+          "rating_count": 1540,
+          "month_sales": 1680,
+          "attributes": {"role": "Laptop Stand", "ventilation": "Open-frame ventilated aluminum"},
+          "numeric_specs": {},
+          "features": ["Open airflow cooling cutout", "Folds flat for dorm desks"],
+          "price_history": {"observed_days": 250, "window_30d": {"min_usd": 23.99, "median_usd": 24.99, "max_usd": 26.99}, "window_90d": {"min_usd": 22.99, "median_usd": 25.99, "max_usd": 29.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-17": {
+      "case_id": "US-EVAL-17",
+      "categories": [
+        {"category_id": "cat-electric-toothbrushes", "name": "Electric Toothbrushes", "parent_category_id": "cat-personal-care"}
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH171",
+          "parent_id": "B0SYNTH171",
+          "title": "SonicSpark Pro Electric Toothbrush (Standard Price $59.99)",
+          "brand": "SonicSpark",
+          "category_id": "cat-electric-toothbrushes",
+          "category_name": "Electric Toothbrushes",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 59.99,
+          "list_price_usd": 69.99,
+          "rating": 4.7,
+          "rating_count": 2410,
+          "month_sales": 1900,
+          "attributes": {"promo_note": "Listing displays optional $12 clip coupon or 15% Subscribe & Save discount; standard one-time catalog-snapshot price is $59.99"},
+          "numeric_specs": {},
+          "features": ["40,000 VPM sonic motor", "Pressure sensor"],
+          "price_history": {"observed_days": 290, "window_30d": {"min_usd": 59.99, "median_usd": 59.99, "max_usd": 64.99}, "window_90d": {"min_usd": 56.99, "median_usd": 59.99, "max_usd": 69.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH172",
+          "parent_id": "B0SYNTH172",
+          "title": "CleanPulse 4000 Sonic Electric Toothbrush with Travel Case",
+          "brand": "CleanPulse",
+          "category_id": "cat-electric-toothbrushes",
+          "category_name": "Electric Toothbrushes",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 44.99,
+          "list_price_usd": 49.99,
+          "rating": 4.6,
+          "rating_count": 1760,
+          "month_sales": 1620,
+          "attributes": {"promo_note": "Standard one-time catalog-snapshot USD price $44.99 without coupon or subscription"},
+          "numeric_specs": {},
+          "features": ["38,000 VPM sonic brushing with 2-minute quadpacer", "Includes 4 brush heads and USB-C travel case"],
+          "price_history": {"observed_days": 270, "window_30d": {"min_usd": 42.99, "median_usd": 44.99, "max_usd": 46.99}, "window_90d": {"min_usd": 39.99, "median_usd": 44.99, "max_usd": 49.99}, "window_365d": {"min_usd": 39.99, "median_usd": 44.99, "max_usd": 49.99}},
+          "review_aspects": [
+            {"aspect": "battery life", "positive_mentions": 154, "negative_mentions": 9, "sample_excerpt": "Lasts over three weeks per charge."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-18": {
+      "case_id": "US-EVAL-18",
+      "categories": [
+        {"category_id": "cat-blackout-curtains", "name": "Blackout Curtains", "parent_category_id": "cat-home-textiles"}
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH181",
+          "parent_id": "B0SYNTH181",
+          "title": "VelvetShade Thermal Blackout Curtain (Single Panel, 52 x 84 in)",
+          "brand": "VelvetShade",
+          "category_id": "cat-blackout-curtains",
+          "category_name": "Blackout Curtains",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 31.99,
+          "list_price_usd": 36.99,
+          "rating": 4.7,
+          "rating_count": 1950,
+          "month_sales": 1520,
+          "attributes": {"pack_count": "1 single panel", "dimensions": "52 x 84 inches"},
+          "numeric_specs": {},
+          "features": ["Sold as 1 single panel (3 panels = $95.97)", "Triple-weave light blocking"],
+          "price_history": {"observed_days": 210, "window_30d": {"min_usd": 31.99, "median_usd": 31.99, "max_usd": 33.99}, "window_90d": {"min_usd": 29.99, "median_usd": 31.99, "max_usd": 36.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH182",
+          "parent_id": "B0SYNTH182",
+          "title": "QuietRoom Thermal Insulated Blackout Curtain (Single Panel, 52 x 84 in)",
+          "brand": "QuietRoom",
+          "category_id": "cat-blackout-curtains",
+          "category_name": "Blackout Curtains",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 22.99,
+          "list_price_usd": 26.99,
+          "rating": 4.6,
+          "rating_count": 1480,
+          "month_sales": 1640,
+          "attributes": {"pack_count": "1 single panel", "dimensions": "52 x 84 inches"},
+          "numeric_specs": {},
+          "features": ["Sold as 1 single panel (3 panels = $68.97)", "Thermal-lined grommet top"],
+          "price_history": {"observed_days": 260, "window_30d": {"min_usd": 21.99, "median_usd": 22.99, "max_usd": 24.99}, "window_90d": {"min_usd": 20.99, "median_usd": 23.99, "max_usd": 26.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-19": {
+      "case_id": "US-EVAL-19",
+      "categories": [
+        {"category_id": "cat-ice-makers", "name": "Countertop Ice Makers", "parent_category_id": "cat-kitchen-appliances"}
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH191",
+          "parent_id": "B0SYNTH191",
+          "title": "FrostQuick Compact Countertop Ice Maker (New Listing)",
+          "brand": "FrostQuick",
+          "category_id": "cat-ice-makers",
+          "category_name": "Countertop Ice Makers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 119.99,
+          "list_price_usd": 169.99,
+          "rating": 4.5,
+          "rating_count": 85,
+          "month_sales": 240,
+          "attributes": {"voltage": "US 120V", "history_note": "Only 12 days of historical price observations; no 90-day or 365-day baseline"},
+          "numeric_specs": {},
+          "features": ["26 lbs/day bullet ice", "Self-cleaning cycle"],
+          "price_history": {
+            "observed_days": 12,
+            "window_30d": {"min_usd": 119.99, "median_usd": 119.99, "max_usd": 124.99},
+            "window_90d": null,
+            "window_365d": null
+          },
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH192",
+          "parent_id": "B0SYNTH192",
+          "title": "ChillCube Daily Countertop Ice Maker (26 lbs/Day)",
+          "brand": "ChillCube",
+          "category_id": "cat-ice-makers",
+          "category_name": "Countertop Ice Makers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 128.99,
+          "list_price_usd": 149.99,
+          "rating": 4.5,
+          "rating_count": 1460,
+          "month_sales": 980,
+          "attributes": {"voltage": "US 120V", "history_note": "310 days of observed history; current snapshot is $16 below 90-day median"},
+          "numeric_specs": {},
+          "features": ["26 lbs/day output in 7 minutes", "Removable basket and drain plug"],
+          "price_history": {
+            "observed_days": 310,
+            "window_30d": {"min_usd": 128.99, "median_usd": 139.99, "max_usd": 144.99},
+            "window_90d": {"min_usd": 128.99, "median_usd": 144.99, "max_usd": 154.99},
+            "window_365d": {"min_usd": 124.99, "median_usd": 146.99, "max_usd": 159.99}
+          },
+          "review_aspects": [
+            {"aspect": "ice speed", "positive_mentions": 132, "negative_mentions": 12, "sample_excerpt": "Produces first batch in under 8 minutes consistently."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-20": {
+      "case_id": "US-EVAL-20",
+      "categories": [
+        {"category_id": "cat-tablet-cases", "name": "Tablet Cases", "parent_category_id": "cat-tablet-accessories"}
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH201",
+          "parent_id": "B0SYNTH201",
+          "title": "SlimShield Magnetic Folio Case for 10.9-Inch Tablet (2022 Model Only)",
+          "brand": "SlimShield",
+          "category_id": "cat-tablet-cases",
+          "category_name": "Tablet Cases",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 24.99,
+          "list_price_usd": 29.99,
+          "rating": 4.7,
+          "rating_count": 2120,
+          "month_sales": 1700,
+          "attributes": {"compatible_models": "2022 10.9-inch model only (incompatible with 2024 M2 11-inch A2902/A2903 camera and stylus magnets)"},
+          "numeric_specs": {"screen_size_inches": 10.9},
+          "features": ["Magnetic tri-fold cover for 2022 10.9-inch chassis"],
+          "price_history": {"observed_days": 250, "window_30d": {"min_usd": 24.99, "median_usd": 24.99, "max_usd": 26.99}, "window_90d": {"min_usd": 22.99, "median_usd": 25.99, "max_usd": 29.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH202",
+          "parent_id": "B0SYNTH202",
+          "title": "FlexGrip Universal Silicone Folio Case for 10-12 Inch Tablets",
+          "brand": "FlexGrip",
+          "category_id": "cat-tablet-cases",
+          "category_name": "Tablet Cases",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 19.99,
+          "list_price_usd": 24.99,
+          "rating": 4.2,
+          "rating_count": 880,
+          "month_sales": 520,
+          "attributes": {"compatible_models": "Universal corner-strap fit; no precision camera cutout or magnetic stylus pass-through"},
+          "numeric_specs": {"screen_size_inches": 11.0},
+          "features": ["Elastic corner straps"],
+          "price_history": {"observed_days": 200, "window_30d": {"min_usd": 19.99, "median_usd": 19.99, "max_usd": 21.99}, "window_90d": {"min_usd": 18.99, "median_usd": 19.99, "max_usd": 24.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH203",
+          "parent_id": "B0SYNTH203",
+          "title": "ExactArmor Magnetic Folio Case for 11-Inch 2024 M2 Tablet (A2902/A2903)",
+          "brand": "ExactArmor",
+          "category_id": "cat-tablet-cases",
+          "category_name": "Tablet Cases",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 32.99,
+          "list_price_usd": 37.99,
+          "rating": 4.7,
+          "rating_count": 960,
+          "month_sales": 1140,
+          "attributes": {"compatible_models": "11-Inch 2024 M2 Tablet (Models A2902, A2903)", "cutouts": "Exact rear camera, landscape speaker, and magnetic stylus charging side slot"},
+          "numeric_specs": {"screen_size_inches": 11.0},
+          "features": ["Precision molded for 2024 M2 11-inch A2902/A2903", "Unobstructed magnetic stylus pairing and camera cutout"],
+          "price_history": {"observed_days": 190, "window_30d": {"min_usd": 31.99, "median_usd": 32.99, "max_usd": 34.99}, "window_90d": {"min_usd": 29.99, "median_usd": 33.99, "max_usd": 37.99}, "window_365d": null},
+          "review_aspects": [
+            {"aspect": "fitment", "positive_mentions": 124, "negative_mentions": 4, "sample_excerpt": "Snaps cleanly onto the 2024 M2 11-inch A2902 with exact camera alignment."}
+          ],
+          "variants": [
+            {"item_id": "B0SYNTH203", "attributes": {"model": "11-Inch 2024 M2 (A2902/A2903)", "color": "Charcoal"}, "current_price_usd": 32.99}
+          ]
+        }
+      ]
+    },
+    "FIX-EVAL-21": {
+      "case_id": "US-EVAL-21",
+      "categories": [
+        {"category_id": "cat-wireless-chargers", "name": "Wireless Charging Stands", "parent_category_id": "cat-mobile-accessories"}
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH211",
+          "parent_id": "B0SYNTH211",
+          "title": "MagSnap 15W Fast Magnetic Wireless Stand (MagSafe-Compatible Qi1)",
+          "brand": "MagSnap",
+          "category_id": "cat-wireless-chargers",
+          "category_name": "Wireless Charging Stands",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 34.99,
+          "list_price_usd": 44.99,
+          "rating": 4.5,
+          "rating_count": 1820,
+          "month_sales": 1540,
+          "attributes": {"wireless_standard": "Qi1 (NOT Qi2 certified)", "iphone_max_output_w": "7.5W max for iPhone (15W applies to select Android devices only)", "wall_adapter_included": "No"},
+          "numeric_specs": {"total_output_wattage": 15},
+          "features": ["Magnetic alignment ring; throttles iPhone charging to 7.5W Qi1"],
+          "price_history": {"observed_days": 220, "window_30d": {"min_usd": 32.99, "median_usd": 34.99, "max_usd": 36.99}, "window_90d": {"min_usd": 29.99, "median_usd": 35.99, "max_usd": 44.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH212",
+          "parent_id": "B0SYNTH212",
+          "title": "TrueQi2 FoldStand 15W Qi2-Certified Magnetic Charging Stand with 30W US 120V Adapter",
+          "brand": "TrueQi2",
+          "category_id": "cat-wireless-chargers",
+          "category_name": "Wireless Charging Stands",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 49.99,
+          "list_price_usd": 59.99,
+          "rating": 4.7,
+          "rating_count": 1140,
+          "month_sales": 1310,
+          "attributes": {"wireless_standard": "Official WPC Qi2 Certified", "iphone_max_output_w": "15W sustained on Qi2/MagSafe iPhones", "wall_adapter_included": "Yes (US 120V 30W USB-C adapter and cable included)"},
+          "numeric_specs": {"total_output_wattage": 15},
+          "features": ["True Qi2 15W magnetic fast charging for iPhone", "Includes 30W US 120V USB-C wall adapter"],
+          "price_history": {"observed_days": 210, "window_30d": {"min_usd": 47.99, "median_usd": 49.99, "max_usd": 52.99}, "window_90d": {"min_usd": 45.99, "median_usd": 51.99, "max_usd": 59.99}, "window_365d": null},
+          "review_aspects": [
+            {"aspect": "charging speed", "positive_mentions": 136, "negative_mentions": 7, "sample_excerpt": "True 15W Qi2 animation and fast top-up with included 30W US adapter."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-22": {
+      "case_id": "US-EVAL-22",
+      "categories": [
+        {"category_id": "cat-indoor-cameras", "name": "Indoor Security Cameras", "parent_category_id": "cat-smart-home"}
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH221",
+          "parent_id": "B0SYNTH221",
+          "title": "CloudEye Mini 2K Indoor Wi-Fi Security Camera",
+          "brand": "CloudEye",
+          "category_id": "cat-indoor-cameras",
+          "category_name": "Indoor Security Cameras",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 34.99,
+          "list_price_usd": 44.99,
+          "rating": 4.5,
+          "rating_count": 2650,
+          "month_sales": 2100,
+          "attributes": {"local_storage": "None (no microSD slot)", "subscription_policy": "Mandatory $9.99/month cloud plan required to view recorded motion clips ($239.76 over 2 years; 2-year TCO $274.75)"},
+          "numeric_specs": {},
+          "features": ["2K video stream; motion clip playback locked behind $9.99/mo subscription"],
+          "price_history": {"observed_days": 280, "window_30d": {"min_usd": 32.99, "median_usd": 34.99, "max_usd": 36.99}, "window_90d": {"min_usd": 29.99, "median_usd": 34.99, "max_usd": 44.99}, "window_365d": null},
+          "review_aspects": [
+            {"aspect": "subscription paywall", "positive_mentions": 5, "negative_mentions": 84, "sample_excerpt": "Cannot play back motion recordings without paying $9.99 every month."}
+          ],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH222",
+          "parent_id": "B0SYNTH222",
+          "title": "LocalVault 2K Pan-Tilt Indoor Security Camera (microSD Local Storage, No Monthly Fee)",
+          "brand": "LocalVault",
+          "category_id": "cat-indoor-cameras",
+          "category_name": "Indoor Security Cameras",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 52.99,
+          "list_price_usd": 59.99,
+          "rating": 4.6,
+          "rating_count": 1490,
+          "month_sales": 1320,
+          "attributes": {"local_storage": "microSD slot up to 256GB (card sold separately)", "subscription_policy": "No mandatory monthly fee for local motion-clip playback; optional cloud backup"},
+          "numeric_specs": {},
+          "features": ["On-device motion clip recording to microSD with zero required subscription", "US 120V USB power adapter included"],
+          "price_history": {"observed_days": 260, "window_30d": {"min_usd": 49.99, "median_usd": 52.99, "max_usd": 54.99}, "window_90d": {"min_usd": 47.99, "median_usd": 53.99, "max_usd": 59.99}, "window_365d": null},
+          "review_aspects": [
+            {"aspect": "local recording", "positive_mentions": 162, "negative_mentions": 10, "sample_excerpt": "Popped in a microSD card and review all motion clips free."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-23": {
+      "case_id": "US-EVAL-23",
+      "categories": [
+        {"category_id": "cat-stick-vacuums", "name": "Cordless Stick Vacuums", "parent_category_id": "cat-home-appliances"}
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH231",
+          "parent_id": "B0SYNTH231",
+          "title": "DustBolt Cordless Stick Vacuum (Merged Listing with Legacy Corded Model)",
+          "brand": "DustBolt",
+          "category_id": "cat-stick-vacuums",
+          "category_name": "Cordless Stick Vacuums",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 159.99,
+          "list_price_usd": 199.99,
+          "rating": 4.6,
+          "rating_count": 2410,
+          "month_sales": 1150,
+          "attributes": {"power_source": "Cordless Battery", "review_contamination_note": "Parent listing merges 2,150 reviews from older corded upright B0SYNTH232; child-specific cordless feedback shows battery failures"},
+          "numeric_specs": {},
+          "features": ["Lightweight cordless stick vacuum"],
+          "price_history": {"observed_days": 240, "window_30d": {"min_usd": 154.99, "median_usd": 159.99, "max_usd": 169.99}, "window_90d": {"min_usd": 149.99, "median_usd": 164.99, "max_usd": 199.99}, "window_365d": null},
+          "review_aspects": [
+            {"aspect": "merged parent reviews", "positive_mentions": 210, "negative_mentions": 18, "sample_excerpt": "Older corded upright version has lasted 4 years."},
+            {"aspect": "cordless battery longevity", "positive_mentions": 7, "negative_mentions": 39, "sample_excerpt": "Cordless stick battery stopped holding charge after 3 months."}
+          ],
+          "variants": [
+            {"item_id": "B0SYNTH231", "attributes": {"style": "Cordless Stick"}, "current_price_usd": 159.99},
+            {"item_id": "B0SYNTH232", "attributes": {"style": "Corded Upright"}, "current_price_usd": 119.99}
+          ]
+        },
+        {
+          "item_id": "B0SYNTH233",
+          "parent_id": "B0SYNTH233",
+          "title": "GlideVac V6 Cordless Stick Vacuum with Swappable Battery (Dedicated Listing)",
+          "brand": "GlideVac",
+          "category_id": "cat-stick-vacuums",
+          "category_name": "Cordless Stick Vacuums",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 169.99,
+          "list_price_usd": 189.99,
+          "rating": 4.4,
+          "rating_count": 680,
+          "month_sales": 790,
+          "attributes": {"power_source": "Cordless Battery", "review_contamination_note": "Dedicated cordless-only listing"},
+          "numeric_specs": {},
+          "features": ["Removable 45-minute battery pack", "HEPA filtration and motorized floor head"],
+          "price_history": {"observed_days": 260, "window_30d": {"min_usd": 164.99, "median_usd": 169.99, "max_usd": 174.99}, "window_90d": {"min_usd": 159.99, "median_usd": 172.99, "max_usd": 189.99}, "window_365d": null},
+          "review_aspects": [
+            {"aspect": "battery longevity", "positive_mentions": 84, "negative_mentions": 11, "sample_excerpt": "Removable battery still holds full runtime after a year."},
+            {"aspect": "suction power", "positive_mentions": 96, "negative_mentions": 14, "sample_excerpt": "Picks up pet hair on hardwood and low-pile rugs easily."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-24": {
+      "case_id": "US-EVAL-24",
+      "categories": [
+        {"category_id": "cat-walking-pads", "name": "Under-Desk Walking Pads", "parent_category_id": "cat-fitness-equipment"}
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH241",
+          "parent_id": "B0SYNTH241",
+          "title": "StepLite Flat Under-Desk Walking Pad Treadmill",
+          "brand": "StepLite",
+          "category_id": "cat-walking-pads",
+          "category_name": "Under-Desk Walking Pads",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 179.99,
+          "list_price_usd": 219.99,
+          "rating": 5.0,
+          "rating_count": 4,
+          "month_sales": 65,
+          "attributes": {"review_coverage_status": "reviews_unavailable", "voltage": "US 120V"},
+          "numeric_specs": {},
+          "features": ["2.25HP motor", "Remote speed control"],
+          "price_history": {"observed_days": 30, "window_30d": {"min_usd": 179.99, "median_usd": 179.99, "max_usd": 189.99}, "window_90d": null, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH242",
+          "parent_id": "B0SYNTH242",
+          "title": "PaceDeck Quiet Under-Desk Walking Pad Treadmill (2.5HP)",
+          "brand": "PaceDeck",
+          "category_id": "cat-walking-pads",
+          "category_name": "Under-Desk Walking Pads",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 209.99,
+          "list_price_usd": 239.99,
+          "rating": 4.4,
+          "rating_count": 890,
+          "month_sales": 740,
+          "attributes": {"review_coverage_status": "verified", "voltage": "US 120V"},
+          "numeric_specs": {},
+          "features": ["2.5HP brushless motor", "5-layer cushioned belt with lube port"],
+          "price_history": {"observed_days": 290, "window_30d": {"min_usd": 204.99, "median_usd": 209.99, "max_usd": 219.99}, "window_90d": {"min_usd": 199.99, "median_usd": 214.99, "max_usd": 239.99}, "window_365d": {"min_usd": 199.99, "median_usd": 219.99, "max_usd": 239.99}},
+          "review_aspects": [
+            {"aspect": "motor durability", "positive_mentions": 78, "negative_mentions": 12, "sample_excerpt": "Quiet motor handles 2-hour daily desk walks smoothly."},
+            {"aspect": "belt tracking", "positive_mentions": 65, "negative_mentions": 10, "sample_excerpt": "Stays centered after initial tensioning."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-25": {
+      "case_id": "US-EVAL-25",
+      "categories": [
+        {"category_id": "cat-home-printers", "name": "Home Printers", "parent_category_id": "cat-office-printers"}
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH251",
+          "parent_id": "B0SYNTH251",
+          "title": "ColorJet Home Compact Wireless Inkjet Printer",
+          "brand": "ColorJet",
+          "category_id": "cat-home-printers",
+          "category_name": "Home Printers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 69.99,
+          "list_price_usd": 89.99,
+          "rating": 4.2,
+          "rating_count": 2210,
+          "month_sales": 1850,
+          "attributes": {"print_technology": "Liquid Inkjet", "consumable_tco": "Proprietary ink set ~$65 every 4-6 months even with idle drying (estimated 2-year TCO ~$329.99)"},
+          "numeric_specs": {},
+          "features": ["Compact wireless color inkjet"],
+          "price_history": {"observed_days": 300, "window_30d": {"min_usd": 64.99, "median_usd": 69.99, "max_usd": 74.99}, "window_90d": {"min_usd": 59.99, "median_usd": 69.99, "max_usd": 89.99}, "window_365d": null},
+          "review_aspects": [
+            {"aspect": "ink clogging", "positive_mentions": 9, "negative_mentions": 52, "sample_excerpt": "Nozzles clog if you sit idle for three weeks and burns half a cartridge cleaning."}
+          ],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH252",
+          "parent_id": "B0SYNTH252",
+          "title": "MonoPage Compact Wireless Monochrome Laser Printer",
+          "brand": "MonoPage",
+          "category_id": "cat-home-printers",
+          "category_name": "Home Printers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 149.99,
+          "list_price_usd": 169.99,
+          "rating": 4.7,
+          "rating_count": 1740,
+          "month_sales": 1420,
+          "attributes": {"print_technology": "Monochrome Dry-Toner Laser", "consumable_tco": "Dry toner does not dry out when idle; starter + 1 replacement cartridge ($39.99, 1,200 pages) covers 2+ years at 20 pages/mo (estimated 2-year TCO ~$189.98)"},
+          "numeric_specs": {},
+          "features": ["Dry-toner monochrome laser with automatic duplex printing", "Zero printhead drying between occasional monthly prints"],
+          "price_history": {"observed_days": 320, "window_30d": {"min_usd": 144.99, "median_usd": 149.99, "max_usd": 154.99}, "window_90d": {"min_usd": 139.99, "median_usd": 149.99, "max_usd": 169.99}, "window_365d": {"min_usd": 139.99, "median_usd": 154.99, "max_usd": 169.99}},
+          "review_aspects": [
+            {"aspect": "idle reliability", "positive_mentions": 94, "negative_mentions": 6, "sample_excerpt": "Sits unused for a month and prints crisp pages immediately."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-26": {
+      "case_id": "US-EVAL-26",
+      "categories": [
+        {"category_id": "cat-facial-moisturizers", "name": "Facial Moisturizers", "parent_category_id": "cat-skincare"}
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH261",
+          "parent_id": "B0SYNTH261",
+          "title": "BotaniCalm Natural Fragrance-Free Soothing Face Cream",
+          "brand": "BotaniCalm",
+          "category_id": "cat-facial-moisturizers",
+          "category_name": "Facial Moisturizers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 18.99,
+          "list_price_usd": 22.99,
+          "rating": 4.6,
+          "rating_count": 1420,
+          "month_sales": 1310,
+          "attributes": {"inci_ingredients": "Water, Glycerin, Shea Butter, Lavandula Angustifolia (Lavender) Oil, Eucalyptus Globulus Leaf Oil, Tocopherol", "fragrance_note": "No synthetic parfum, but contains lavender and eucalyptus essential oils"},
+          "numeric_specs": {},
+          "allergen_free_claims": ["synthetic fragrance"],
+          "features": ["Botanical cream marketed as natural fragrance-free"],
+          "price_history": {"observed_days": 200, "window_30d": {"min_usd": 18.99, "median_usd": 18.99, "max_usd": 20.99}, "window_90d": {"min_usd": 17.99, "median_usd": 19.99, "max_usd": 22.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH262",
+          "parent_id": "B0SYNTH262",
+          "title": "SilkDew Gentle Everyday Facial Hydrating Lotion",
+          "brand": "SilkDew",
+          "category_id": "cat-facial-moisturizers",
+          "category_name": "Facial Moisturizers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 14.99,
+          "list_price_usd": 17.99,
+          "rating": 4.5,
+          "rating_count": 880,
+          "month_sales": 950,
+          "attributes": {"inci_ingredients": null, "fragrance_note": "Full ingredient panel not provided in catalog record"},
+          "numeric_specs": {},
+          "allergen_free_claims": [],
+          "features": ["Lightweight daily face lotion"],
+          "price_history": {"observed_days": 170, "window_30d": {"min_usd": 14.99, "median_usd": 14.99, "max_usd": 15.99}, "window_90d": {"min_usd": 13.99, "median_usd": 15.49, "max_usd": 17.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH263",
+          "parent_id": "B0SYNTH263",
+          "title": "BarrierPure Ceramide Unscented Daily Facial Moisturizer",
+          "brand": "BarrierPure",
+          "category_id": "cat-facial-moisturizers",
+          "category_name": "Facial Moisturizers",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 21.99,
+          "list_price_usd": 24.99,
+          "rating": 4.7,
+          "rating_count": 1960,
+          "month_sales": 2150,
+          "attributes": {"inci_ingredients": "Water, Glycerin, Caprylic/Capric Triglyceride, Petrolatum, Squalane, Ceramide NP, Cholesterol, Carbomer, Sodium Hyaluronate", "fragrance_note": "Affirmatively free of synthetic fragrance and essential oils; confirm physical package ingredient list"},
+          "numeric_specs": {},
+          "allergen_free_claims": ["fragrance", "synthetic fragrance", "essential oils"],
+          "features": ["Minimalist ceramide barrier cream with full INCI disclosure", "Zero synthetic fragrance and zero essential oils"],
+          "price_history": {"observed_days": 280, "window_30d": {"min_usd": 20.99, "median_usd": 21.99, "max_usd": 22.99}, "window_90d": {"min_usd": 19.99, "median_usd": 21.99, "max_usd": 24.99}, "window_365d": {"min_usd": 19.99, "median_usd": 22.49, "max_usd": 24.99}},
+          "review_aspects": [
+            {"aspect": "sensitive skin tolerance", "positive_mentions": 174, "negative_mentions": 10, "sample_excerpt": "Zero sting or scent on reactive skin."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-34": {
+      "case_id": "US-EVAL-34",
+      "categories": [
+        {"category_id": "cat-external-ssds", "name": "External Solid State Drives", "parent_category_id": "cat-computer-storage"}
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH341",
+          "parent_id": "B0SYNTH341",
+          "title": "DriveShell Aluminum USB-C NVMe M.2 Enclosure (Supports Up to 4TB - SSD Not Included)",
+          "brand": "DriveShell",
+          "category_id": "cat-external-ssds",
+          "category_name": "Drive Enclosures",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 24.99,
+          "list_price_usd": 29.99,
+          "rating": 4.7,
+          "rating_count": 3100,
+          "month_sales": 2800,
+          "attributes": {"product_type": "Empty Enclosure Only (No SSD storage included)"},
+          "numeric_specs": {"storage_gb": 0},
+          "features": ["Empty USB-C aluminum shell; user must supply an M.2 NVMe SSD separately"],
+          "price_history": {"observed_days": 240, "window_30d": {"min_usd": 23.99, "median_usd": 24.99, "max_usd": 26.99}, "window_90d": {"min_usd": 21.99, "median_usd": 24.99, "max_usd": 29.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH342",
+          "parent_id": "B0SYNTH342",
+          "title": "FlashVault 2TB Portable USB-C External NVMe SSD (Amazon Renewed / Refurbished)",
+          "brand": "FlashVault",
+          "category_id": "cat-external-ssds",
+          "category_name": "External Solid State Drives",
+          "condition": "refurbished",
+          "listing_status": "active",
+          "current_price_usd": 104.99,
+          "list_price_usd": 149.99,
+          "rating": 4.4,
+          "rating_count": 640,
+          "month_sales": 420,
+          "attributes": {"product_type": "Complete External SSD", "condition_note": "Renewed/Refurbished drive"},
+          "numeric_specs": {"storage_gb": 2000},
+          "features": ["Refurbished 2TB USB-C portable SSD"],
+          "price_history": {"observed_days": 190, "window_30d": {"min_usd": 104.99, "median_usd": 108.99, "max_usd": 114.99}, "window_90d": {"min_usd": 99.99, "median_usd": 109.99, "max_usd": 124.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH343",
+          "parent_id": "B0SYNTH343",
+          "title": "SolidPeak 2TB Portable USB-C External NVMe SSD (Brand New, 1050 MB/s)",
+          "brand": "SolidPeak",
+          "category_id": "cat-external-ssds",
+          "category_name": "External Solid State Drives",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 129.99,
+          "list_price_usd": 149.99,
+          "rating": 4.7,
+          "rating_count": 1820,
+          "month_sales": 1590,
+          "attributes": {"product_type": "Complete External SSD", "condition_note": "Brand new factory-sealed"},
+          "numeric_specs": {"storage_gb": 2000},
+          "features": ["Complete brand-new 2TB USB 3.2 Gen 2 NVMe portable SSD", "Includes USB-C to C cable"],
+          "price_history": {"observed_days": 290, "window_30d": {"min_usd": 124.99, "median_usd": 129.99, "max_usd": 134.99}, "window_90d": {"min_usd": 119.99, "median_usd": 134.99, "max_usd": 149.99}, "window_365d": {"min_usd": 119.99, "median_usd": 139.99, "max_usd": 159.99}},
+          "review_aspects": [
+            {"aspect": "transfer speed", "positive_mentions": 164, "negative_mentions": 9, "sample_excerpt": "Sustains fast RAW photo backups over USB-C."}
+          ],
+          "variants": []
+        }
+      ]
+    },
+    "FIX-EVAL-35": {
+      "case_id": "US-EVAL-35",
+      "categories": [
+        {"category_id": "cat-office-monitors", "name": "Computer Monitors", "parent_category_id": "cat-computer-monitors"}
+      ],
+      "products": [
+        {
+          "item_id": "B0SYNTH350",
+          "parent_id": "B0SYNTH350",
+          "title": "ClearGrid Legacy 27-Inch 1440p IPS Monitor (Delisted)",
+          "brand": "ClearGrid",
+          "category_id": "cat-office-monitors",
+          "category_name": "Computer Monitors",
+          "condition": "new",
+          "listing_status": "delisted",
+          "current_price_usd": null,
+          "list_price_usd": null,
+          "rating": 4.5,
+          "rating_count": 910,
+          "month_sales": 0,
+          "attributes": {"status_note": "Delisted / unpriced in Amazon US catalog snapshot"},
+          "numeric_specs": {"screen_size_inches": 27},
+          "features": ["Discontinued and delisted 27-inch QHD monitor"],
+          "price_history": null,
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH351",
+          "parent_id": "B0SYNTH351",
+          "title": "VeloceTech ProView 27-Inch 1440p IPS Office Monitor",
+          "brand": "VeloceTech",
+          "category_id": "cat-office-monitors",
+          "category_name": "Computer Monitors",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 219.99,
+          "list_price_usd": 249.99,
+          "rating": 4.8,
+          "rating_count": 2150,
+          "month_sales": 1700,
+          "attributes": {"resolution": "2560x1440 QHD", "panel_type": "IPS"},
+          "numeric_specs": {"screen_size_inches": 27, "refresh_rate_hz": 75},
+          "features": ["27-inch QHD IPS office display"],
+          "price_history": {"observed_days": 260, "window_30d": {"min_usd": 214.99, "median_usd": 219.99, "max_usd": 229.99}, "window_90d": {"min_usd": 209.99, "median_usd": 224.99, "max_usd": 249.99}, "window_365d": null},
+          "review_aspects": [],
+          "variants": []
+        },
+        {
+          "item_id": "B0SYNTH352",
+          "parent_id": "B0SYNTH352",
+          "title": "OptiFrame Q27 27-Inch 1440p IPS Office Monitor with Height-Adjustable Stand",
+          "brand": "OptiFrame",
+          "category_id": "cat-office-monitors",
+          "category_name": "Computer Monitors",
+          "condition": "new",
+          "listing_status": "active",
+          "current_price_usd": 229.99,
+          "list_price_usd": 259.99,
+          "rating": 4.6,
+          "rating_count": 1340,
+          "month_sales": 1180,
+          "attributes": {"resolution": "2560x1440 QHD", "panel_type": "IPS", "stand": "Height, tilt, and pivot adjustable"},
+          "numeric_specs": {"screen_size_inches": 27, "refresh_rate_hz": 100},
+          "features": ["Active 27-inch QHD IPS office monitor", "Ergonomic height-adjustable stand and VESA 100x100 mount"],
+          "price_history": {"observed_days": 280, "window_30d": {"min_usd": 224.99, "median_usd": 229.99, "max_usd": 239.99}, "window_90d": {"min_usd": 219.99, "median_usd": 234.99, "max_usd": 259.99}, "window_365d": {"min_usd": 214.99, "median_usd": 239.99, "max_usd": 259.99}},
+          "review_aspects": [
+            {"aspect": "text sharpness", "positive_mentions": 146, "negative_mentions": 7, "sample_excerpt": "Crisp 1440p IPS panel and sturdy height-adjustable stand."}
+          ],
+          "variants": []
+        }
+      ]
+    }
+  }
+}

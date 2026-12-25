@@ -1,0 +1,2 @@
+# Index US-ShopEval Python runner, validator, and tests as repository source code.
+benchmarks/us-shopping-eval/*.py linguist-documentation=false linguist-vendored=false linguist-detectable=true

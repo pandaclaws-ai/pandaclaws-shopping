@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you reference the PandaClaws Shopping public MCP contract or US-ShopEval benchmark, please cite it using this metadata."
+title: "PandaClaws Shopping: Public MCP Contract & US-ShopEval Benchmark"
+version: "1.0.0"
+date-released: "2026-12-25"
+type: dataset
+authors:
+  - name: "Selekt AI Labs Corporation"
+    website: "https://shopping.pandaclaws.ai"
+repository-code: "https://github.com/pandaclaws-ai/pandaclaws-shopping"
+url: "https://shopping.pandaclaws.ai"
+license: Apache-2.0
+keywords:
+  - ai-shopping-assistant
+  - amazon-us
+  - model-context-protocol
+  - mcp
+  - product-research
+  - price-history
+  - shopping-benchmark
+  - llm-evaluation
