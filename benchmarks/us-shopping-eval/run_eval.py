@@ -153,6 +153,10 @@ class SyntheticToolEngine:
                         **(prod.get("attributes") or {}),
                         **(var.get("attributes") or {}),
                     }
+                    merged["numeric_specs"] = {
+                        **(prod.get("numeric_specs") or {}),
+                        **(var.get("numeric_specs") or {}),
+                    }
                     merged["current_price_usd"] = var.get("current_price_usd")
                     self.item_index[vid] = merged
                 if isinstance(var.get("current_price_usd"), (int, float)):
@@ -365,32 +369,75 @@ class SyntheticToolEngine:
 
     def _compare_products(self, args: dict[str, Any]) -> dict[str, Any]:
         item_ids = list(args.get("item_ids") or [])[:5]
+        all_dims = ("price", "rating", "rating_count", "month_sales")
+        raw_dims = args.get("dimensions")
+        active_dims = (
+            [d for d in raw_dims if d in all_dims]
+            if isinstance(raw_dims, list) and raw_dims
+            else list(all_dims)
+        )
+        if not active_dims:
+            active_dims = list(all_dims)
+        req_brand = str(args["brand"]).strip().lower() if args.get("brand") else None
+        req_category = (
+            str(args["category_name"]).strip().lower() if args.get("category_name") else None
+        )
         rows: list[dict[str, Any]] = []
         for item_id in item_ids:
             prod = self.item_index.get(item_id)
             if prod is None:
                 rows.append({"item_id": item_id, "status": "not_found"})
                 continue
+            passes_brand = (
+                req_brand is None or str(prod.get("brand") or "").lower() == req_brand
+            )
+            passes_category = (
+                req_category is None
+                or str(prod.get("category_name") or "").lower() == req_category
+            )
             passes_price = self._matches_range(prod.get("current_price_usd"), args.get("price"))
+            passes_rating = self._matches_range(prod.get("rating"), args.get("rating"))
+            passes_rating_count = self._matches_range(
+                prod.get("rating_count"), args.get("rating_count")
+            )
+            passes_month_sales = self._matches_range(
+                prod.get("month_sales"), args.get("month_sales")
+            )
             passes_numeric = self._matches_numeric_filters(prod, args.get("numeric_filters"))
             passes_attr = self._matches_attribute_filters(
                 prod.get("attributes") or {}, args.get("attribute_filters")
             )
-            rows.append(
-                {
-                    "item_id": item_id,
-                    "title": prod["title"],
-                    "brand": prod["brand"],
-                    "current_price_usd": prod.get("current_price_usd"),
-                    "rating": prod.get("rating"),
-                    "rating_count": prod.get("rating_count"),
-                    "month_sales": prod.get("month_sales"),
-                    "attributes": prod.get("attributes") or {},
-                    "numeric_specs": prod.get("numeric_specs") or {},
-                    "constraints_passed": passes_price and passes_numeric and passes_attr,
-                }
+            row: dict[str, Any] = {
+                "item_id": item_id,
+                "title": prod["title"],
+                "brand": prod["brand"],
+            }
+            if "price" in active_dims:
+                row["current_price_usd"] = prod.get("current_price_usd")
+            if "rating" in active_dims:
+                row["rating"] = prod.get("rating")
+            if "rating_count" in active_dims:
+                row["rating_count"] = prod.get("rating_count")
+            if "month_sales" in active_dims:
+                row["month_sales"] = prod.get("month_sales")
+            row["attributes"] = prod.get("attributes") or {}
+            row["numeric_specs"] = prod.get("numeric_specs") or {}
+            row["constraints_passed"] = (
+                passes_brand
+                and passes_category
+                and passes_price
+                and passes_rating
+                and passes_rating_count
+                and passes_month_sales
+                and passes_numeric
+                and passes_attr
             )
-        return {"pricing_basis": "catalog_snapshot", "comparison": rows}
+            rows.append(row)
+        return {
+            "pricing_basis": "catalog_snapshot",
+            "dimensions": active_dims,
+            "comparison": rows,
+        }
 
     def _analyze_reviews(self, args: dict[str, Any]) -> dict[str, Any]:
         item_ids = list(args.get("item_ids") or [])[:5]
@@ -451,6 +498,7 @@ class SyntheticToolEngine:
         base_parent = base.get("parent_id", base_id) if base else base_id
         excluded_ids = set(args.get("excluded_item_ids") or []) | {base_id}
         excluded_brands = {str(b).lower() for b in (args.get("excluded_brands") or [])}
+        req_brand = str(args["brand"]).strip().lower() if args.get("brand") else None
         alts: list[dict[str, Any]] = []
         for prod in self.products:
             price = prod.get("current_price_usd")
@@ -460,7 +508,15 @@ class SyntheticToolEngine:
                 continue
             if prod["brand"].lower() in excluded_brands:
                 continue
+            if req_brand and prod["brand"].lower() != req_brand:
+                continue
             if not self._matches_range(float(price), args.get("price")):
+                continue
+            if not self._matches_range(prod.get("rating"), args.get("rating")):
+                continue
+            if not self._matches_range(prod.get("rating_count"), args.get("rating_count")):
+                continue
+            if not self._matches_range(prod.get("month_sales"), args.get("month_sales")):
                 continue
             if not self._matches_numeric_filters(prod, args.get("numeric_filters")):
                 continue
@@ -486,6 +542,7 @@ class SyntheticToolEngine:
             {
                 "item_id": parent["item_id"],
                 "attributes": parent.get("attributes") or {},
+                "numeric_specs": parent.get("numeric_specs") or {},
                 "current_price_usd": parent.get("current_price_usd"),
             }
         ]
@@ -494,17 +551,25 @@ class SyntheticToolEngine:
         available_attrs: dict[str, set[str]] = {}
         for var in raw_variants:
             v_attrs = var.get("attributes") or {}
+            v_numeric_specs = {
+                **(parent.get("numeric_specs") or {}),
+                **(var.get("numeric_specs") or {}),
+            }
             for k, v in v_attrs.items():
                 available_attrs.setdefault(str(k), set()).add(str(v))
             ok_price = self._matches_range(var.get("current_price_usd"), args.get("price"))
+            ok_numeric = self._matches_numeric_filters(
+                {"numeric_specs": v_numeric_specs}, args.get("numeric_filters")
+            )
             ok_attr = self._matches_attribute_filters(v_attrs, args.get("attribute_filters"))
             entry = {
                 "item_id": var["item_id"],
                 "attributes": v_attrs,
+                "numeric_specs": v_numeric_specs,
                 "current_price_usd": var.get("current_price_usd"),
                 "pricing_basis": "catalog_snapshot",
             }
-            if ok_price and ok_attr:
+            if ok_price and ok_numeric and ok_attr:
                 matching.append(entry)
             else:
                 non_matching.append(entry)
@@ -793,21 +858,121 @@ def _schema_to_anthropic_tools(schema_tools: list[dict[str, Any]]) -> list[dict[
     ]
 
 
-def _schema_to_gemini_tools(schema_tools: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    decls = []
-    for t in schema_tools:
-        # Gemini function declarations prefer clean properties without $defs/oneOf complexity.
-        raw_props = (t.get("inputSchema") or {}).get("properties") or {}
-        simple_props = {
-            k: {"type": "STRING", "description": str(v.get("description") or k)}
+_GEMINI_TYPE_MAP: dict[str, str] = {
+    "object": "OBJECT",
+    "array": "ARRAY",
+    "string": "STRING",
+    "number": "NUMBER",
+    "integer": "INTEGER",
+    "boolean": "BOOLEAN",
+}
+
+
+def _convert_json_schema_to_gemini(
+    node: Any,
+    defs: dict[str, Any],
+    *,
+    description_override: str | None = None,
+    seen_refs: frozenset[str] = frozenset(),
+) -> dict[str, Any]:
+    """Recursively translate JSON Schema nodes into Gemini uppercase function schemas.
+
+    Resolves local ``#/$defs/`` references, unwraps nullable ``anyOf`` unions, maps
+    JSON Schema types to Gemini uppercase enums, and preserves ``items``,
+    ``properties``, ``required``, ``enum``, and ``description`` fields while omitting
+    JSON Schema keywords rejected by Gemini function declarations.
+    """
+    if not isinstance(node, dict):
+        return {"type": "STRING"}
+
+    if isinstance(node.get("$ref"), str):
+        ref_name = node["$ref"].removeprefix("#/$defs/")
+        if ref_name in defs and ref_name not in seen_refs:
+            desc = str(node["description"]) if node.get("description") else description_override
+            return _convert_json_schema_to_gemini(
+                defs[ref_name],
+                defs,
+                description_override=desc,
+                seen_refs=seen_refs | {ref_name},
+            )
+
+    if isinstance(node.get("anyOf"), list):
+        branches = [b for b in node["anyOf"] if isinstance(b, dict)]
+        non_null = [b for b in branches if b.get("type") != "null"]
+        has_null = any(b.get("type") == "null" for b in branches)
+        if non_null:
+            desc = str(node["description"]) if node.get("description") else description_override
+            converted = _convert_json_schema_to_gemini(
+                non_null[0],
+                defs,
+                description_override=desc,
+                seen_refs=seen_refs,
+            )
+            if has_null:
+                converted["nullable"] = True
+            return converted
+
+    raw_type = node.get("type")
+    nullable = False
+    if isinstance(raw_type, list):
+        nullable = "null" in raw_type
+        non_null_types = [t for t in raw_type if t != "null"]
+        raw_type = non_null_types[0] if non_null_types else "string"
+    elif raw_type is None:
+        if "properties" in node:
+            raw_type = "object"
+        elif "items" in node:
+            raw_type = "array"
+        else:
+            raw_type = "string"
+
+    gemini_type = _GEMINI_TYPE_MAP.get(str(raw_type).lower(), "STRING")
+    out: dict[str, Any] = {"type": gemini_type}
+
+    desc = description_override or (str(node["description"]) if node.get("description") else None)
+    if desc:
+        out["description"] = desc
+    if nullable:
+        out["nullable"] = True
+    if isinstance(node.get("enum"), list) and node["enum"]:
+        out["enum"] = list(node["enum"])
+
+    if gemini_type == "OBJECT":
+        raw_props = node.get("properties") or {}
+        props = {
+            k: _convert_json_schema_to_gemini(v, defs, seen_refs=seen_refs)
             for k, v in raw_props.items()
             if isinstance(v, dict)
         }
+        out["properties"] = props
+        req = [str(r) for r in (node.get("required") or []) if r in props]
+        if req:
+            out["required"] = req
+    elif gemini_type == "ARRAY":
+        raw_items = node.get("items")
+        out["items"] = (
+            _convert_json_schema_to_gemini(raw_items, defs, seen_refs=seen_refs)
+            if isinstance(raw_items, dict)
+            else {"type": "STRING"}
+        )
+
+    return out
+
+
+def _schema_to_gemini_tools(schema_tools: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Convert public MCP JSON Schema tool definitions to Gemini functionDeclarations."""
+    decls: list[dict[str, Any]] = []
+    for t in schema_tools:
+        input_schema = t.get("inputSchema") or {}
+        defs = input_schema.get("$defs") if isinstance(input_schema.get("$defs"), dict) else {}
+        params = _convert_json_schema_to_gemini(input_schema, defs)
+        if params.get("type") != "OBJECT":
+            params = {"type": "OBJECT", "properties": {}}
         decls.append(
             {
                 "name": t["name"],
                 "description": t["description"],
-                "parameters": {"type": "OBJECT", "properties": simple_props},
+                "parameters": params,
             }
         )
     return [{"functionDeclarations": decls}]
@@ -1154,6 +1319,7 @@ def render_markdown_report(report: dict[str, Any]) -> str:
         f"- **Mode**: `{report['mode']}` | **Temperature**: `{report['decoding']['temperature']}`",
         f"- **Run Date (UTC)**: `{report['run_date_utc']}`",
         f"- **Dataset SHA-256**: `{report['dataset_sha256'][:16]}...`",
+        f"- **Fixtures SHA-256**: `{report['fixtures_sha256'][:16]}...`",
         f"- **Overall Pass Rate**: **{overall['passed']}/{overall['total']}** ({overall['pass_rate'] * 100:.1f}%)",
         "",
         "## Per-Pillar Breakdown",
@@ -1285,7 +1451,7 @@ def evaluate_dataset(
 
 
 def write_report(report: dict[str, Any], output_target: Path) -> Path:
-    """Write JSON or Markdown report to the requested path (defaulting under outputs/)."""
+    """Write JSON or Markdown report (bare filenames go under benchmarks/us-shopping-eval/outputs/)."""
     target = output_target
     if not target.is_absolute() and target.parts[0] != "outputs" and len(target.parts) == 1:
         target = DEFAULT_OUTPUT_DIR / target
@@ -1344,7 +1510,11 @@ def main(argv: list[str] | None = None) -> int:
         "--output",
         type=Path,
         default=None,
-        help="Write JSON (.json) or Markdown (.md) report (bare filenames go under outputs/).",
+        help=(
+            "Write JSON (.json) or Markdown (.md) report "
+            "(bare filenames default to benchmarks/us-shopping-eval/outputs/; "
+            "paths with a directory separator write to the exact path)."
+        ),
     )
     parser.add_argument(
         "--judge-provider",
@@ -1378,10 +1548,12 @@ def main(argv: list[str] | None = None) -> int:
     overall = report["overall"]
     print(
         f"US-ShopEval v{report['version']} | provider={report['provider']} "
-        f"model={report['model_id']} mode={report['mode']}"
+        f"model={report['model_id']} mode={report['mode']} "
+        f"utc={report['run_date_utc']}"
     )
     print(
         f"Dataset SHA-256: {report['dataset_sha256'][:16]}... | "
+        f"Fixtures SHA-256: {report['fixtures_sha256'][:16]}... | "
         f"Overall: {overall['passed']}/{overall['total']} ({overall['pass_rate'] * 100:.1f}%)"
     )
     print("Per-Pillar Summary:")

@@ -8,7 +8,7 @@
 - **No Amazon Account Login**: PandaClaws Shopping never asks for your Amazon login, cookies, order history, or Amazon account permissions.
 - **No Payment or Shipping Information**: PandaClaws Shopping does not handle payments, checkout flows, credit cards, or shipping addresses.
 - **Catalog-Snapshot Pricing**: Product prices and availability are returned from catalog snapshots rather than live user-authenticated checkout sessions. Final purchases happen directly on Amazon US under Amazon's own terms and privacy policy.
-- **De-Identified Public Repository**: All benchmark cases in [`benchmarks/us-shopping-eval/cases.json`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/cases.json) and examples in [`examples/sample-buying-briefs.md`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/examples/sample-buying-briefs.md) are synthetic and de-identified.
+- **De-Identified Public Repository**: All benchmark cases in [`benchmarks/us-shopping-eval/cases.json`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/cases.json), synthetic catalog fixtures in [`benchmarks/us-shopping-eval/fixtures.json`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/fixtures.json), offline evaluation harness scripts in [`benchmarks/us-shopping-eval/run_eval.py`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/run_eval.py), and examples in [`examples/sample-buying-briefs.md`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/examples/sample-buying-briefs.md) are synthetic and de-identified.
 
 ## Official Legal & Policy Pages
 

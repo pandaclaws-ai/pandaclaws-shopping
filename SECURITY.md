@@ -25,4 +25,4 @@ We aim to acknowledge security reports promptly and coordinate disclosure after 
 
 ## Scope Exclusions
 
-This repository publishes the sanitized public MCP contract, documentation, and `US-ShopEval` benchmark dataset only. Automated scanning of third-party marketplaces or unauthorized load testing against hosted infrastructure is out of scope.
+This repository publishes the sanitized public MCP contract, documentation, and `US-ShopEval` benchmark suite—including synthetic cases ([`cases.json`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/cases.json)), synthetic fixtures ([`fixtures.json`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/fixtures.json)), and the zero-dependency evaluation runner ([`run_eval.py`](https://github.com/pandaclaws-ai/pandaclaws-shopping/blob/main/benchmarks/us-shopping-eval/run_eval.py))—only. Automated scanning of third-party marketplaces or unauthorized load testing against hosted infrastructure is out of scope.

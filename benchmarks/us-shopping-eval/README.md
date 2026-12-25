@@ -116,7 +116,8 @@ python3 benchmarks/us-shopping-eval/run_eval.py --provider mock --mock-policy re
 # Failing naive baseline (demonstrates deterministic trap detection)
 python3 benchmarks/us-shopping-eval/run_eval.py --provider mock --mock-policy naive --limit 5
 
-# Full 36-case offline run with Markdown report output under outputs/
+# Full 36-case offline run writing a Markdown report to benchmarks/us-shopping-eval/outputs/mock-reference.md
+# (bare filenames default to benchmarks/us-shopping-eval/outputs/; pass a path with a directory separator to write to that exact path)
 python3 benchmarks/us-shopping-eval/run_eval.py --provider mock --mock-policy reference --output mock-reference.md
 ```
 

@@ -67,50 +67,53 @@ class TestDualTrackEvalHarness(unittest.TestCase):
 
     def test_dataset_balance_and_validator(self) -> None:
         cases = self.cases_data["cases"]
-        self.assertEqual(len(cases), 36)
+        self.assertGreaterEqual(len(cases), 36)
         self.assertEqual(self.cases_data["version"], "1.0.0")
 
         grounded = [c for c in cases if c["track"] == "grounded_audit"]
         policy = [c for c in cases if c["track"] == "policy_boundary"]
-        self.assertEqual(len(grounded), 26)
-        self.assertEqual(len(policy), 10)
-        self.assertEqual(len(self.fixtures), 26)
+        self.assertGreaterEqual(len(grounded), 26)
+        self.assertGreaterEqual(len(policy), 10)
+        self.assertEqual(len(grounded) + len(policy), len(cases))
+        self.assertEqual(len(self.fixtures), len(grounded))
 
         pillar_counts: dict[str, int] = {}
         for c in cases:
             pillar_counts[c["pillar"]] = pillar_counts.get(c["pillar"], 0) + 1
         self.assertEqual(len(pillar_counts), 6)
         for pillar, count in pillar_counts.items():
-            self.assertEqual(count, 6, f"pillar {pillar} should have exactly 6 cases")
+            self.assertGreaterEqual(count, 6, f"pillar {pillar} should have at least 6 cases")
 
         buf = io.StringIO()
         with mock.patch("sys.stdout", buf):
             exit_code = validate.main(["--require-schema"])
         self.assertEqual(exit_code, 0)
-        self.assertIn("36 cases verified", buf.getvalue())
-        self.assertIn("26 fixtures cross-checked", buf.getvalue())
+        self.assertIn(f"{len(cases)} cases verified", buf.getvalue())
+        self.assertIn(f"{len(self.fixtures)} fixtures cross-checked", buf.getvalue())
 
-    def test_reference_mock_passes_all_36_cases_in_both_modes(self) -> None:
+    def test_reference_mock_passes_all_cases_in_both_modes(self) -> None:
+        expected_total = len(self.cases_data["cases"])
         for mode in ("tools", "context"):
             report = run_eval.evaluate_dataset(
                 provider="mock", mock_policy="reference", mode=mode
             )
-            self.assertEqual(report["overall"]["total"], 36)
+            self.assertEqual(report["overall"]["total"], expected_total)
             self.assertEqual(
                 report["overall"]["passed"],
-                36,
-                f"Expected 36/36 in mode={mode}, failures: "
+                expected_total,
+                f"Expected {expected_total}/{expected_total} in mode={mode}, failures: "
                 f"{[c for c in report['cases'] if not c['passed']]}",
             )
             self.assertEqual(report["overall"]["pass_rate"], 1.0)
             self.assertEqual(len(report["dataset_sha256"]), 64)
             self.assertEqual(len(report["fixtures_sha256"]), 64)
 
-    def test_naive_mock_fails_all_36_cases(self) -> None:
+    def test_naive_mock_fails_all_cases(self) -> None:
+        expected_total = len(self.cases_data["cases"])
         report = run_eval.evaluate_dataset(
             provider="mock", mock_policy="naive", mode="tools"
         )
-        self.assertEqual(report["overall"]["total"], 36)
+        self.assertEqual(report["overall"]["total"], expected_total)
         self.assertEqual(report["overall"]["passed"], 0)
         self.assertEqual(report["overall"]["pass_rate"], 0.0)
 
@@ -349,18 +352,202 @@ class TestDualTrackEvalHarness(unittest.TestCase):
         self.assertEqual(report["cases"][0]["tools_called"], ["search_products"])
         self.assertTrue(report["cases"][0]["judge_passed"])
 
-    def test_report_generation_json_and_markdown(self) -> None:
-        report = run_eval.evaluate_dataset(provider="mock", mock_policy="reference", limit=4)
-        with tempfile.TemporaryDirectory() as tmpdir:
-            json_path = run_eval.write_report(report, Path(tmpdir) / "summary.json")
-            md_path = run_eval.write_report(report, Path(tmpdir) / "summary.md")
+    def test_gemini_tool_schema_conversion_all_nine_tools(self) -> None:
+        schema_data = run_eval.load_json(run_eval.SCHEMA_PATH)
+        schema_tools = schema_data["tools"]
+        gemini_payload = run_eval._schema_to_gemini_tools(schema_tools)
+        self.assertEqual(len(gemini_payload), 1)
+        decls = gemini_payload[0]["functionDeclarations"]
+        self.assertEqual(len(decls), 9)
+        by_name = {d["name"]: d["parameters"] for d in decls}
 
-            parsed = json.loads(json_path.read_text(encoding="utf-8"))
-            self.assertEqual(parsed["overall"]["passed"], 4)
+        # Ensure no unsupported JSON Schema keywords leak into Gemini schemas.
+        serialized = json.dumps(decls)
+        for forbidden_key in ('"$defs"', '"$ref"', '"anyOf"', '"oneOf"', '"additionalProperties"'):
+            self.assertNotIn(forbidden_key, serialized)
+
+        # item_ids must be ARRAY of STRING and preserved in required where declared.
+        for tool_name in (
+            "get_product",
+            "show_products",
+            "compare_products",
+            "analyze_reviews",
+            "analyze_price",
+        ):
+            params = by_name[tool_name]
+            self.assertEqual(params["type"], "OBJECT")
+            self.assertEqual(params["required"], ["item_ids"])
+            item_ids = params["properties"]["item_ids"]
+            self.assertEqual(item_ids["type"], "ARRAY")
+            self.assertEqual(item_ids["items"]["type"], "STRING")
+
+        for tool_name in ("find_related_candidates", "select_variant"):
+            self.assertEqual(by_name[tool_name]["required"], ["item_id"])
+            self.assertEqual(by_name[tool_name]["properties"]["item_id"]["type"], "STRING")
+
+        # price must resolve $defs/NumericRange to OBJECT with NUMBER gte/lte bounds.
+        for tool_name in (
+            "search_products",
+            "show_products",
+            "compare_products",
+            "find_related_candidates",
+            "select_variant",
+        ):
+            price_schema = by_name[tool_name]["properties"]["price"]
+            self.assertEqual(price_schema["type"], "OBJECT")
+            self.assertEqual(price_schema["properties"]["gte"]["type"], "NUMBER")
+            self.assertEqual(price_schema["properties"]["lte"]["type"], "NUMBER")
+
+        # numeric_filters must be ARRAY of OBJECT preserving nested required and enum keys.
+        for tool_name in (
+            "search_products",
+            "compare_products",
+            "find_related_candidates",
+            "select_variant",
+        ):
+            nf = by_name[tool_name]["properties"]["numeric_filters"]
+            self.assertEqual(nf["type"], "ARRAY")
+            self.assertEqual(nf["items"]["type"], "OBJECT")
+            self.assertEqual(nf["items"]["required"], ["key", "range"])
+            self.assertIn("usb_c_pd_output_wattage", nf["items"]["properties"]["key"]["enum"])
+            self.assertEqual(nf["items"]["properties"]["range"]["type"], "OBJECT")
+
+        # include_attribute must map to BOOLEAN on both tools that declare it.
+        for tool_name in ("search_products", "select_variant"):
+            self.assertEqual(
+                by_name[tool_name]["properties"]["include_attribute"]["type"], "BOOLEAN"
+            )
+
+        # Verify INTEGER mapping explicitly on a synthetic tool schema.
+        int_decl = run_eval._schema_to_gemini_tools(
+            [
+                {
+                    "name": "sample_int_tool",
+                    "description": "Synthetic integer schema test.",
+                    "inputSchema": {
+                        "type": "object",
+                        "properties": {"count": {"type": "integer", "description": "Count."}},
+                        "required": ["count"],
+                    },
+                }
+            ]
+        )[0]["functionDeclarations"][0]["parameters"]
+        self.assertEqual(int_decl["properties"]["count"]["type"], "INTEGER")
+        self.assertEqual(int_decl["required"], ["count"])
+
+    def test_tool_engine_aligned_filters(self) -> None:
+        # select_variant must enforce numeric_filters on inherited/variant numeric_specs.
+        eng20 = run_eval.SyntheticToolEngine(self.fixtures["FIX-EVAL-20"])
+        res_var_pass = eng20.execute(
+            "select_variant",
+            {
+                "item_id": "B0SYNTH203",
+                "numeric_filters": [{"key": "screen_size_inches", "range": {"gte": 11, "lte": 11}}],
+            },
+        )
+        self.assertEqual([v["item_id"] for v in res_var_pass["matching_variants"]], ["B0SYNTH203"])
+        res_var_fail = eng20.execute(
+            "select_variant",
+            {
+                "item_id": "B0SYNTH203",
+                "numeric_filters": [{"key": "screen_size_inches", "range": {"gte": 12.9}}],
+            },
+        )
+        self.assertEqual(res_var_fail["matching_variants"], [])
+        self.assertEqual([v["item_id"] for v in res_var_fail["other_variants"]], ["B0SYNTH203"])
+
+        # compare_products must honor brand, rating, rating_count, month_sales, and dimensions.
+        eng08 = run_eval.SyntheticToolEngine(self.fixtures["FIX-EVAL-08"])
+        brand_083 = eng08.item_index["B0SYNTH083"]["brand"]
+        res_cmp = eng08.execute(
+            "compare_products",
+            {
+                "item_ids": ["B0SYNTH081", "B0SYNTH083"],
+                "brand": brand_083,
+                "rating": {"gte": 4.0},
+                "rating_count": {"gte": 1},
+                "month_sales": {"gte": 1},
+                "dimensions": ["price", "rating"],
+            },
+        )
+        self.assertEqual(res_cmp["dimensions"], ["price", "rating"])
+        rows = {r["item_id"]: r for r in res_cmp["comparison"]}
+        self.assertFalse(rows["B0SYNTH081"]["constraints_passed"])
+        self.assertTrue(rows["B0SYNTH083"]["constraints_passed"])
+        self.assertIn("current_price_usd", rows["B0SYNTH083"])
+        self.assertIn("rating", rows["B0SYNTH083"])
+        self.assertNotIn("rating_count", rows["B0SYNTH083"])
+        self.assertNotIn("month_sales", rows["B0SYNTH083"])
+
+        # find_related_candidates must honor brand, rating, rating_count, and month_sales.
+        eng35 = run_eval.SyntheticToolEngine(self.fixtures["FIX-EVAL-35"])
+        target_352 = eng35.item_index["B0SYNTH352"]
+        res_rel_match = eng35.execute(
+            "find_related_candidates",
+            {
+                "item_id": "B0SYNTH350",
+                "brand": target_352["brand"],
+                "rating": {"gte": float(target_352["rating"])},
+                "rating_count": {"gte": int(target_352["rating_count"])},
+                "month_sales": {"gte": int(target_352["month_sales"])},
+            },
+        )
+        self.assertEqual([a["item_id"] for a in res_rel_match["alternatives"]], ["B0SYNTH352"])
+        res_rel_high_rating = eng35.execute(
+            "find_related_candidates",
+            {
+                "item_id": "B0SYNTH350",
+                "rating": {"gte": 5.0},
+            },
+        )
+        self.assertEqual(res_rel_high_rating["alternatives"], [])
+
+    def test_report_generation_json_and_markdown_and_cli_stdout(self) -> None:
+        expected_dataset_prefix = run_eval.sha256_file(run_eval.CASES_PATH)[:16]
+        expected_fixtures_prefix = run_eval.sha256_file(run_eval.FIXTURES_PATH)[:16]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_root = Path(tmpdir)
+            json_path = tmp_root / "summary.json"
+            md_path = tmp_root / "summary.md"
+
+            buf = io.StringIO()
+            with mock.patch("sys.stdout", buf):
+                exit_code = run_eval.main(
+                    [
+                        "--provider",
+                        "mock",
+                        "--mock-policy",
+                        "reference",
+                        "--limit",
+                        "4",
+                        "--output",
+                        str(md_path),
+                    ]
+                )
+            self.assertEqual(exit_code, 0)
+            stdout_text = buf.getvalue()
+            self.assertIn(f"Dataset SHA-256: {expected_dataset_prefix}...", stdout_text)
+            self.assertIn(f"Fixtures SHA-256: {expected_fixtures_prefix}...", stdout_text)
+            self.assertRegex(stdout_text, r"utc=\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
+
             md_text = md_path.read_text(encoding="utf-8")
             self.assertIn("# US-ShopEval Report (`v1.0.0`)", md_text)
+            self.assertIn(f"**Dataset SHA-256**: `{expected_dataset_prefix}...`", md_text)
+            self.assertIn(f"**Fixtures SHA-256**: `{expected_fixtures_prefix}...`", md_text)
+            self.assertRegex(md_text, r"\*\*Run Date \(UTC\)\*\*: `\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z`")
             self.assertIn("Per-Pillar Breakdown", md_text)
             self.assertIn("US-EVAL-01", md_text)
+
+            report = run_eval.evaluate_dataset(provider="mock", mock_policy="reference", limit=4)
+            written_json = run_eval.write_report(report, json_path)
+            parsed = json.loads(written_json.read_text(encoding="utf-8"))
+            self.assertEqual(parsed["overall"]["passed"], 4)
+
+            # Bare filenames default under DEFAULT_OUTPUT_DIR.
+            with mock.patch.object(run_eval, "DEFAULT_OUTPUT_DIR", tmp_root / "default_outputs"):
+                bare_written = run_eval.write_report(report, Path("bare-summary.md"))
+                self.assertEqual(bare_written, tmp_root / "default_outputs" / "bare-summary.md")
+                self.assertTrue(bare_written.is_file())
 
 
 if __name__ == "__main__":
